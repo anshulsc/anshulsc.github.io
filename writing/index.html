@@ -23,253 +23,196 @@
     <meta name="twitter:description" content="Notes on my experiences, life, and sometimes machine learning.">
     <meta name="twitter:image" content="https://anshulsc.github.io/images/og-card.png">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- Styles: the shared notes skin, then this page's three additions -->
-    <link rel="stylesheet" href="shared/plain.css">
-    <link rel="stylesheet" href="shared/research-style.css">
-
-    <!-- Light/dark theme: script un-deferred so there is no flash -->
-    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Reenie+Beanie&display=swap">
+    <link rel="stylesheet" href="../css/studio.css">
+    <!-- un-deferred so the right theme is set before first paint -->
     <script src="../js/theme.js"></script>
 </head>
 
-<body class="plain">
-    <div class="container">
+<body>
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="../images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="../images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top masthead">
+      <div>
+        <h1 class="mark">Writing</h1>
+        <nav class="links" aria-label="Site">
+          <a href="../index.html">Home</a>
+          <a href="../writing/" aria-current="page">Writing</a>
+          <a href="../data/my_CV.pdf">CV</a>
+        </nav>
+        <p class="lede">Notes on my experiences, life, and sometimes machine learning.</p>
+        <div class="find" role="search">
+          <input type="search" id="searchInput" placeholder="Search" aria-label="Search the writing">
+          <div class="links" role="group" aria-label="Filter by topic">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="experience" aria-pressed="false">Experience</button>
+            <button type="button" data-filter="research" aria-pressed="false">Research</button>
+            <button type="button" data-filter="engineering" aria-pressed="false">Engineering</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img class="day" src="../images/studio/whiteboard-day.webp" alt="A whiteboard of machine learning notes: attention, a transformer block, a small network, loss curves, and the word appears crossed out and replaced with is" width="800" height="400" loading="lazy">
+        <img class="night" src="../images/studio/whiteboard-night.webp" alt="A whiteboard of machine learning notes: attention, a transformer block, a small network, loss curves, and the word appears crossed out and replaced with is" width="800" height="400" loading="lazy">
+      </div>
+    </header>
 
-        <header class="site-header index-header">
-            <a class="brand-mark" href="../index.html" aria-label="asca, home">
-                <img class="brand-avatar" src="../images/avatar.png" alt="">
-                <img class="brand-wordmark" src="../images/logo.png" alt="asca">
-            </a>
-            <p>
-                [<a href="../index.html">Home</a> /
-                <span class="here">Writing</span> /
-                <a href="reading/index.html">Reading list</a> /
-                <a href="https://twitter.com/anshulsc">Twitter</a> /
-                <a href="https://github.com/anshulsc">Github</a>]
-            </p>
-        </header>
-
-        <main class="note-index">
-            <h1>Writing &amp; Research</h1>
-
-            <p class="lede">
-                Notes on my experiences, life, and sometimes machine learning.
-            </p>
-
-            <div class="index-search">
-                <input type="text" id="searchInput" class="search-input" placeholder="search">
+    <main>
+      <section class="writing-section">
+        <h2>Course series</h2>
+        <p>One chapter per lecture, plus the running reading list. Rough, long, and mostly written for me.</p>
+        <ul class="entries">
+          <li class="article-item" data-category="research machine-learning engineering" data-tags="Research, Machine Learning, LLMs">
+            <img class="day" src="../images/studio/rl-day.webp" alt="A gridworld rug with arrows leading to the goal" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/rl-night.webp" alt="A gridworld rug with arrows leading to the goal" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="reinforce-llms/index.html" class="article-title">RL Notes Series</a></h3>
+              <p class="article-excerpt">Reinforcement learning from Bellman equations through to PPO/GRPO alignment for LLMs.</p>
+              <p class="soft">June 2026</p>
             </div>
-
-            <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">all</button><button class="filter-btn"
-                    data-filter="experience">experience</button><button class="filter-btn"
-                    data-filter="research">research</button><button class="filter-btn"
-                    data-filter="engineering">engineering</button>
+          </li>
+          <li class="article-item" data-category="research machine-learning" data-tags="Research, Machine Learning, Generative Models">
+            <img class="day" src="../images/studio/dgm-day.webp" alt="Four panels turning from noise into a landscape" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/dgm-night.webp" alt="Four panels turning from noise into a landscape" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="deep-gen/index.html" class="article-title">Deep Generative Models Notes</a></h3>
+              <p class="article-excerpt">IISc's DGM lectures. The divergence-minimisation recipe behind every generative model, worked through to GANs, VAEs, diffusion and flows.</p>
+              <p class="soft">August 2026, needs a passphrase</p>
             </div>
-
-            <section class="writing-section">
-                <h2>Short posts</h2>
-                <ul>
-                    <li class="article-item" data-category="research machine-learning distributed-systems">
-                        <a href="fl/" class="article-title">Training Models Across Multiple Machines</a>
-                        <span class="article-excerpt">Building a federated learning system from scratch with gRPC and
-                            Protocol Buffers.</span>
-                        <span class="entry-meta"><span>July 2024</span><span><span class="tag">Research</span><span
-                                    class="tag">Machine Learning</span><span
-                                    class="tag">Distributed Systems</span></span></span>
-                    </li>
-
-                    <li class="article-item" data-category="research machine-learning distributed-systems">
-                        <a href="ddp/" class="article-title">Distributed Data Parallelism</a>
-                        <span class="article-excerpt">Scaling training across multiple GPUs, and what actually changes
-                            in the code.</span>
-                        <span class="entry-meta"><span>May 2024</span><span><span class="tag">Research</span><span
-                                    class="tag">Distributed Systems</span><span class="tag">PyTorch</span></span></span>
-                    </li>
-
-                    <li class="article-item" data-category="research experience machine-learning">
-                        <a href="iit-research/" class="article-title">Fault Detection in Induction Motors</a>
-                        <span class="article-excerpt">A research internship at IIT Roorkee. Signal processing and ML
-                            to predict machinery failure.</span>
-                        <span class="entry-meta"><span>Summer 2023</span><span><span class="tag">Experience</span><span
-                                    class="tag">Machine Learning</span></span></span>
-                    </li>
-
-                    <li class="article-item" data-category="research experience engineering">
-                        <a href="dic-research/" class="article-title">Improving Solar Cell Efficiency</a>
-                        <span class="article-excerpt">A water-based cooling mechanism for solar panels, at the Design
-                            and Innovation Center.</span>
-                        <span class="entry-meta"><span>March 2022</span><span><span class="tag">Experience</span><span
-                                    class="tag">Embedded Systems</span></span></span>
-                    </li>
-                </ul>
-            </section>
-
-            <details class="notes-vault" id="bookletVault">
-                <summary>Course Booklet</summary>
-                <p class="section-note">One PDF per course. Written for me, shared anyway.</p>
-
-                <ul>
-                    <li class="article-item" data-category="research machine-learning">
-                        <a href="../data/interpretability.pdf" class="article-title">Interpretability of Large Language Models</a>
-                        <span class="article-excerpt">A visual, from-first-principles study companion to Ana Marasović's
-                            CS 6966/5966 course at the University of Utah.</span>
-                        <span class="entry-meta"><span>November 2026</span><span><span
-                                    class="tag">Machine Learning</span><span
-                                    class="tag">Interpretability</span></span></span>
-                    </li>
-
-                    <li class="article-item" data-category="research machine-learning">
-                        <a href="../data/ssl-course-booklet.pdf" class="article-title">Self-Supervised Learning: From
-                            Foundations to Research</a>
-                        <span class="article-excerpt">These are my notes. Lecture notes or something — made with
-                            Claude, Hermann Blum's SSL course at the University of Bonn, and me.</span>
-                        <span class="entry-meta"><span>September 2026</span><span><span
-                                    class="tag">Machine Learning</span><span class="tag">Self-Supervised
-                                    Learning</span></span></span>
-                    </li>
-                </ul>
-            </details>
-
-            <div id="noResults">
-                Nothing here matches that.
+          </li>
+          <li class="article-item" data-category="research machine-learning" data-tags="Generative Models, Self-Supervised Learning, Information Theory">
+            <img class="day" src="../images/studio/ul-day.webp" alt="A pile of mixed blocks and one block pulled out of it" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/ul-night.webp" alt="A pile of mixed blocks and one block pulled out of it" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="cs294-158/index.html" class="article-title">Deep Unsupervised Learning (CS294-158)</a></h3>
+              <p class="article-excerpt">Berkeley's CS294-158. Why learn without labels at all, compression as the definition of understanding, and the map of the generative families.</p>
+              <p class="soft">August 2026, needs a passphrase</p>
             </div>
+          </li>
+          <li class="article-item" data-category="research machine-learning" data-tags="Research, Machine Learning">
+            <img class="day" src="../images/studio/reading-day.webp" alt="A stack of papers under a magnifying glass" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/reading-night.webp" alt="A stack of papers under a magnifying glass" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="reading/index.html" class="article-title">Reading list</a></h3>
+              <p class="article-excerpt">Notes on papers I'm reading: mechanistic interpretability, emergent misalignment, and model organisms.</p>
+              <p class="soft">2026</p>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-            <details class="notes-vault" id="notesVault">
-                <summary>Course series</summary>
-                <p class="section-note">One chapter per lecture, plus the running reading list. Rough, long, and
-                    mostly written for me. Series
-                    marked 🔒 open with a passphrase.</p>
+      <section class="writing-section">
+        <h2>Course booklets</h2>
+        <p>One PDF per course. Written for me, shared anyway.</p>
+        <ul class="entries wide">
+          <li class="article-item" data-category="research machine-learning" data-tags="Machine Learning, Interpretability">
+            <img class="day" src="../images/studio/interp-day.webp" alt="A neural network inside a glass box, under a magnifying glass" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/interp-night.webp" alt="A neural network inside a glass box, under a magnifying glass" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="../data/interpretability.pdf" class="article-title">Interpretability of Large Language Models</a></h3>
+              <p class="article-excerpt">A visual, from-first-principles study companion to Ana Marasović's CS 6966/5966 course at the University of Utah.</p>
+              <p class="soft">November 2026</p>
+            </div>
+          </li>
+          <li class="article-item" data-category="research machine-learning" data-tags="Machine Learning, Self-Supervised Learning">
+            <img class="day" src="../images/studio/ssl-day.webp" alt="A picture with patches missing and the patches lying beside it" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/ssl-night.webp" alt="A picture with patches missing and the patches lying beside it" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="../data/ssl-course-booklet.pdf" class="article-title">Self-Supervised Learning: From Foundations to Research</a></h3>
+              <p class="article-excerpt">These are my notes. Lecture notes or something, made with Claude, Hermann Blum's SSL course at the University of Bonn, and me.</p>
+              <p class="soft">September 2026</p>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-                <ul>
-                    <li class="article-item" data-category="research machine-learning engineering">
-                        <a href="reinforce-llms/index.html" class="article-title">RL Notes Series</a>
-                        <span class="article-excerpt">Reinforcement learning from Bellman equations through to
-                            PPO/GRPO alignment for LLMs.</span>
-                        <span class="entry-meta"><span>June 2026</span><span><span class="tag">Research</span><span
-                                    class="tag">Machine Learning</span><span class="tag">LLMs</span></span></span>
-                    </li>
+      <section class="writing-section">
+        <h2>Short posts</h2>
+        <ul class="entries">
+          <li class="article-item" data-category="research machine-learning distributed-systems" data-tags="Research, Machine Learning, Distributed Systems">
+            <img class="day" src="../images/studio/fl-day.webp" alt="Four laptops sending threads to one server" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/fl-night.webp" alt="Four laptops sending threads to one server" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="fl/" class="article-title">Training Models Across Multiple Machines</a></h3>
+              <p class="article-excerpt">Building a federated learning system from scratch with gRPC and Protocol Buffers.</p>
+              <p class="soft">July 2024</p>
+            </div>
+          </li>
+          <li class="article-item" data-category="research machine-learning distributed-systems" data-tags="Research, Distributed Systems, PyTorch">
+            <img class="day" src="../images/studio/ddp-day.webp" alt="Four graphics cards joined by red threads" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/ddp-night.webp" alt="Four graphics cards joined by red threads" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="ddp/" class="article-title">Distributed Data Parallelism</a></h3>
+              <p class="article-excerpt">Scaling training across multiple GPUs, and what actually changes in the code.</p>
+              <p class="soft">May 2024</p>
+            </div>
+          </li>
+          <li class="article-item" data-category="research experience machine-learning" data-tags="Experience, Machine Learning">
+            <img class="day" src="../images/studio/motor-day.webp" alt="An electric motor and its vibration signal" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/motor-night.webp" alt="An electric motor and its vibration signal" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="iit-research/" class="article-title">Fault Detection in Induction Motors</a></h3>
+              <p class="article-excerpt">A research internship at IIT Roorkee. Signal processing and ML to predict machinery failure.</p>
+              <p class="soft">Summer 2023</p>
+            </div>
+          </li>
+          <li class="article-item" data-category="research experience engineering" data-tags="Experience, Embedded Systems">
+            <img class="day" src="../images/studio/solar-day.webp" alt="A solar panel cooled by water, with the sun above" width="270" height="205" loading="lazy">
+            <img class="night" src="../images/studio/solar-night.webp" alt="A solar panel cooled by water, with the sun above" width="270" height="205" loading="lazy">
+            <div>
+              <h3><a href="dic-research/" class="article-title">Improving Solar Cell Efficiency</a></h3>
+              <p class="article-excerpt">A water-based cooling mechanism for solar panels, at the Design and Innovation Center.</p>
+              <p class="soft">March 2022</p>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-                    <li class="article-item" data-category="research machine-learning">
-                        <a href="deep-gen/index.html" class="article-title">Deep Generative Models Notes</a>
-                        <span class="article-excerpt">IISc's DGM lectures. The divergence-minimisation recipe behind
-                            every generative model, worked through to GANs, VAEs, diffusion and flows.</span>
-                        <span class="entry-meta"><span>August 2026</span><span class="lock">🔒 locked</span><span><span
-                                    class="tag">Research</span><span class="tag">Machine Learning</span><span
-                                    class="tag">Generative Models</span></span></span>
-                    </li>
+      <p id="noResults" hidden>Nothing here matches that.</p>
+    </main>
 
-                    <li class="article-item" data-category="research machine-learning">
-                        <a href="cs294-158/index.html" class="article-title">Deep Unsupervised Learning (CS294-158)</a>
-                        <span class="article-excerpt">Berkeley's CS294-158. Why learn without labels at all,
-                            compression as the definition of understanding, and the map of the generative
-                            families.</span>
-                        <span class="entry-meta"><span>August 2026</span><span class="lock">🔒 locked</span><span><span
-                                    class="tag">Generative Models</span><span
-                                    class="tag">Self-Supervised Learning</span><span
-                                    class="tag">Information Theory</span></span></span>
-                    </li>
+    <footer>
+      <img src="../images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; 2026 Anshul Singh</p>
+    </footer>
+  </div>
 
-                    <li class="article-item" data-category="research machine-learning">
-                        <a href="reading/index.html" class="article-title">Reading list</a>
-                        <span class="article-excerpt">Notes on papers I'm reading — mechanistic interpretability,
-                            emergent misalignment, and model organisms.</span>
-                        <span class="entry-meta"><span>2026</span><span><span
-                                    class="tag">Research</span><span
-                                    class="tag">Machine Learning</span></span></span>
-                    </li>
-                </ul>
-            </details>
-        </main>
+  <script>
+    // Search and filter. Sections with nothing left in them hide too.
+    const input = document.getElementById('searchInput');
+    const filters = document.querySelectorAll('.find button');
+    const sections = document.querySelectorAll('.writing-section');
 
-        <footer class="site-footer">
-            &copy; 2026 Anshul Singh
-        </footer>
-    </div>
-
-    <script>
-        // Search, filter and tag logic. Entries are <li class="article-item">,
-        // so hidden ones go back to '' rather than 'block'. A list item that
-        // is display:block loses its marker and its indent.
-        const searchInput = document.getElementById('searchInput');
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const articles = document.querySelectorAll('.article-item');
-        const noResults = document.getElementById('noResults');
-        const tags = document.querySelectorAll('.tag');
-        const vaults = document.querySelectorAll('.notes-vault');
-
-        function filterArticles() {
-            const searchTerm = searchInput.value.toLowerCase().trim();
-            const activeFilterBtn = document.querySelector('.filter-btn.active');
-            const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
-            let visibleCount = 0;
-
-            articles.forEach(article => {
-                const title = article.querySelector('.article-title').textContent.toLowerCase();
-                const excerptEl = article.querySelector('.article-excerpt');
-                const excerpt = excerptEl ? excerptEl.textContent.toLowerCase() : '';
-                const category = article.dataset.category || '';
-
-                const articleTags = Array.from(article.querySelectorAll('.tag'))
-                    .map(tag => tag.textContent.toLowerCase());
-                const tagsMatchSearch = articleTags.some(t => t.includes(searchTerm));
-
-                const matchesSearch = title.includes(searchTerm) || excerpt.includes(searchTerm) || tagsMatchSearch;
-                const matchesFilter = activeFilter === 'all' || category.includes(activeFilter);
-
-                if (matchesSearch && matchesFilter) {
-                    article.style.display = '';
-                    visibleCount++;
-                } else {
-                    article.style.display = 'none';
-                }
-            });
-
-            // a section whose every entry is filtered out takes its heading with it
-            document.querySelectorAll('.writing-section').forEach(section => {
-                const anyVisible = Array.from(section.querySelectorAll('.article-item'))
-                    .some(item => item.style.display !== 'none');
-                section.style.display = anyVisible ? '' : 'none';
-            });
-
-            // each vault stays shut until something you searched for is inside it
-            vaults.forEach(vault => {
-                const vaultHit = Array.from(vault.querySelectorAll('.article-item'))
-                    .some(item => item.style.display !== 'none');
-                if (searchTerm && vaultHit) vault.open = true;
-                vault.style.display = (searchTerm && !vaultHit) ? 'none' : '';
-            });
-
-            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-
-        searchInput.addEventListener('input', filterArticles);
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                filterArticles();
-            });
+    function update() {
+      const term = input.value.toLowerCase().trim();
+      const topic = document.querySelector('.find button[aria-pressed="true"]').dataset.filter;
+      let found = 0;
+      sections.forEach(section => {
+        let shown = 0;
+        section.querySelectorAll('.article-item').forEach(item => {
+          const text = (item.textContent + item.dataset.tags).toLowerCase();
+          item.hidden = !(text.includes(term) && (topic === 'all' || item.dataset.category.includes(topic)));
+          shown += !item.hidden;
         });
+        section.hidden = !shown;
+        found += shown;
+      });
+      document.getElementById('noResults').hidden = found > 0;
+    }
 
-        // Clicking a tag searches for it
-        tags.forEach(tag => {
-            tag.addEventListener('click', () => {
-                searchInput.value = tag.textContent;
-                filterArticles();
-                searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                searchInput.focus();
-            });
-        });
-    </script>
-    <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
-        src="https://gc.zgo.at/count.js"></script>
+    input.addEventListener('input', update);
+    filters.forEach(button => button.addEventListener('click', () => {
+      filters.forEach(b => b.setAttribute('aria-pressed', b === button));
+      update();
+    }));
+  </script>
+  <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
+    src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>

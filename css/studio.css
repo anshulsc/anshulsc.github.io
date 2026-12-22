@@ -1,0 +1,1123 @@
+/* ===========================================================
+   Studio — the ink-and-marker look shared by the home page,
+   writing index, books, photos and the short posts.
+
+   Day and night are two sets of drawings on two papers. Every
+   drawing is a pair of <img class="day"> / <img class="night">;
+   the hidden one is loading="lazy", so it is never downloaded.
+   The drawings fade to --paper at their edges: change --paper
+   and the images have to be exported again.
+
+   The course-note chapters do not use this file. They keep
+   writing/shared/plain.css + css/theme.css.
+   =========================================================== */
+
+:root {
+    --paper: #fefcfb;
+    --ink: #211c1a;
+    --soft: #5a504b;
+    --wash: #fbf4e3;
+    --red: #a8401f;
+    --teal: #1f6f64;
+    --ochre: #80540a;
+    --hand: 'Reenie Beanie', 'Bradley Hand', cursive;
+    --mono: 'JetBrains Mono', Menlo, monospace;
+    --gutter: clamp(20px, 5vw, 64px);
+}
+
+html[data-theme="dark"] {
+    --paper: #151a22;
+    --ink: #f1e8d6;
+    --soft: #beb5a5;
+    --wash: #1e2731;
+    --red: #ea8d66;
+    --teal: #7fc7b8;
+    --ochre: #e6b550;
+}
+
+html[data-theme="dark"] .day,
+html:not([data-theme="dark"]) .night {
+    display: none;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 18px/1.5 Jost, Futura, 'Century Gothic', sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+.page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 500;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(3.2rem, 6.6vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: 1.32rem;
+    line-height: 1.2;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+strong {
+    font-weight: 500;
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+}
+
+a:hover {
+    text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+section {
+    margin-top: clamp(64px, 8vw, 104px);
+}
+
+.soft {
+    color: var(--soft);
+}
+
+/* anything a person would have written on by hand */
+.pen {
+    font-family: var(--hand);
+    font-size: 2rem;
+    line-height: 1;
+    text-wrap: wrap;
+}
+
+/* --- Header ------------------------------------------------- */
+.top {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 480px);
+    column-gap: 48px;
+    align-items: start;
+    padding-top: clamp(28px, 4vw, 50px);
+}
+
+.top > p {
+    padding-top: 10px;
+    font-size: 1.25rem;
+    line-height: 1.42;
+}
+
+.mark::after {
+    content: '';
+    display: block;
+    width: min(290px, 80%);
+    height: 9px;
+    margin-top: 6px;
+    background: var(--red);
+    -webkit-mask: url(../images/studio/underline.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(../images/studio/underline.svg) 0 0 / 100% 100% no-repeat;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+.links a,
+.links button {
+    padding: 8px 0;
+    line-height: 28px;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
+}
+
+.links :is(a, button):hover,
+.links [aria-current] {
+    text-decoration-thickness: 3px;
+}
+
+.links button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 28px;
+    cursor: pointer;
+}
+
+/* --- Day and night ------------------------------------------ */
+/* A sun hangs on the red thread by day, a moon by night. js/theme.js pulls
+   one up, lets the other down and grows an ink blot from the click. */
+.day-night {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.page {
+    position: relative;
+}
+
+.page > .day-night {
+    position: absolute;
+    z-index: 2;
+    top: -50px;
+    right: var(--gutter);
+    width: 85px;
+    transform-origin: top;
+    view-transition-name: sky; /* stays put while pages move, swaps by itself at day and night */
+}
+
+.top,
+.masthead {
+    padding-right: 110px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .page > .day-night:hover img {
+        transform-origin: top;
+        animation: sway 1.6s ease-in-out infinite;
+    }
+}
+
+@keyframes sway {
+    25% {
+        transform: rotate(4deg);
+    }
+
+    75% {
+        transform: rotate(-4deg);
+    }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    transform-origin: 0 0;
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(sky),
+::view-transition-new(sky) {
+    transform-origin: top;
+}
+
+/* page to page: js/theme.js walks up to the thing that was clicked */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
+/* --- The room ----------------------------------------------- */
+/* 1280 x 960 drawing; everything on it is placed in % and cqw. */
+.stage {
+    position: relative;
+    width: min(100vw, 1600px);
+    margin: -28px 0 0 calc(50% - min(50vw, 800px));
+    aspect-ratio: 4 / 3;
+    container-type: inline-size;
+}
+
+.stage img {
+    width: 100%;
+    height: 100%;
+}
+
+.stage .pen {
+    position: absolute;
+    width: 17%;
+    font-size: 2.58cqw;
+}
+
+.stage a,
+.stage button {
+    position: absolute;
+    text-decoration: none;
+}
+
+/* the two ways in that no menu repeats: a note on the canvas and a paper tag
+   on the bookcase, both light paper by day and by night */
+.stage :is(.canvas, .bookcase) .pen {
+    top: auto;
+    bottom: 3%;
+    left: 3%;
+    background: none;
+    color: #1f1a17;
+    font-size: 2.5cqw;
+    line-height: 0.9;
+    white-space: nowrap;
+    opacity: 1;
+    transform: none;
+}
+
+.stage .bookcase .pen {
+    bottom: 43%;
+    left: 18%;
+    padding: 0.12em 0.4em 0.2em;
+    background: #f6efdf;
+    transform: rotate(-4deg);
+}
+
+.slide {
+    display: none;
+}
+
+.stage a span {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    padding: 0 0.3em;
+    transform: translateX(-50%);
+    background: var(--paper);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.stage a:hover span {
+    opacity: 1;
+}
+
+.stage a .pen {
+    width: auto;
+}
+
+@media (min-width: 1601px) {
+    .stage {
+        -webkit-mask: linear-gradient(to right, transparent, #000 5% 95%, transparent);
+        mask: linear-gradient(to right, transparent, #000 5% 95%, transparent);
+    }
+}
+
+/* --- Home sections ------------------------------------------ */
+.about {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px 72px;
+    margin-top: clamp(32px, 4vw, 56px);
+}
+
+.about p + p {
+    margin-top: 1em;
+}
+
+.about ul {
+    padding-left: 1.1em;
+}
+
+.about li {
+    margin-top: 0.45em;
+}
+
+.about li::marker {
+    color: var(--red);
+}
+
+/* One 1200 x 210 street, six places of 200 each. Wide screens show it
+   whole above the row; narrow ones give each place its own slice. */
+.places {
+    --street: url(../images/studio/places-day.webp);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 12px;
+    padding-top: 17.5%;
+    background: var(--street) 0 0 / 100% auto no-repeat;
+    list-style: none;
+}
+
+html[data-theme="dark"] .places {
+    --street: url(../images/studio/places-night.webp);
+}
+
+.places li {
+    padding-right: 18px;
+}
+
+.places h3 {
+    margin-top: 12px;
+    font-size: 1.12rem;
+}
+
+.places p:not(.pen) {
+    margin-top: 4px;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+/* a drawing on the left, words on the right, all on one column line */
+.split,
+.paper {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    column-gap: 40px;
+}
+
+.paper {
+    grid-template-columns: 270px minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    margin-top: 12px;
+}
+
+.paper p,
+.paper details {
+    margin-top: 8px;
+}
+
+.paper .gist {
+    margin-top: 0;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+summary {
+    width: fit-content;
+    padding: 6px 0;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+summary:hover {
+    text-decoration-thickness: 3px;
+}
+
+.news {
+    list-style: none;
+}
+
+.news li {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 66ch);
+    column-gap: 20px;
+    padding: 9px 0;
+}
+
+.split.center {
+    align-items: center;
+}
+
+.split .links {
+    margin-top: 8px;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 72px;
+    padding: 24px 0 48px;
+    color: var(--soft);
+    font-size: 1rem;
+}
+
+footer img {
+    width: 78px;
+}
+
+/* --- Writing index ------------------------------------------ */
+.masthead {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    column-gap: 40px;
+    align-items: center;
+}
+
+.masthead h1 {
+    font-size: clamp(3.6rem, 8vw, 6.5rem);
+}
+
+.lede {
+    margin: 14px 0;
+    max-width: 24em;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.entries {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 28px;
+    margin-top: 12px;
+    list-style: none;
+}
+
+.entries p {
+    margin-top: 8px;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.entries.wide {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.entries.wide li {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    column-gap: 20px;
+    align-items: center;
+}
+
+.entries li[hidden] {
+    display: none;
+}
+
+.find {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+}
+
+.find input {
+    width: 250px;
+    padding: 8px 2px;
+    border: 0;
+    border-bottom: 1.5px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+.find input::placeholder {
+    color: var(--soft);
+    opacity: 1;
+}
+
+.find .links button:not([aria-pressed="true"]) {
+    text-decoration-line: none;
+}
+
+/* --- Books --------------------------------------------------- */
+/* A book is one <li> with its cover colour, lettering colour, width
+   and height. Each <li> carries its own piece of shelf, so the
+   bookcase wraps to any screen. */
+.shelf {
+    --unit: 104px;
+    --row: 412px;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 36px;
+    padding: 34px 20px 0;
+    background:
+        url(../images/studio/plank.webp) 0 0 / 1200px 20px repeat-x,
+        url(../images/studio/post.webp) 0 0 / 20px 1200px repeat-y,
+        url(../images/studio/post.webp) 100% 0 / 20px 1200px repeat-y;
+    list-style: none;
+}
+
+.shelf li {
+    display: flex;
+    flex: 1 1 calc(var(--w) * var(--unit));
+    align-items: flex-end;
+    height: var(--row);
+    padding-bottom: 19px;
+    background: url(../images/studio/plank.webp) 0 100% / 1200px 20px repeat-x;
+}
+
+.shelf .thing {
+    flex: 30 1 240px;
+    justify-content: center;
+}
+
+.spine {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: calc(var(--h) * 100%);
+    writing-mode: vertical-rl;
+    background: url(../images/studio/marker.webp) 0 100% / 160px 420px, var(--c);
+    color: var(--t);
+    white-space: nowrap;
+}
+
+.spine::before {
+    content: '';
+    position: absolute;
+    inset: 24px 5px;
+    border: solid;
+    border-width: 1.5px 0;
+    opacity: 0.6;
+}
+
+.spine h2 {
+    font-size: 1.45rem;
+    letter-spacing: -0.01em;
+}
+
+.spine p {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+html[data-theme="dark"] .spine {
+    filter: brightness(0.86);
+}
+
+.spine::after,
+.photo::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: #211c1a;
+    -webkit-mask: url(../images/studio/frame.svg) 0 0 / 100% 100% no-repeat;
+    mask: url(../images/studio/frame.svg) 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .spine::after {
+    background: #efe6d2;
+}
+
+/* --- Photos --------------------------------------------------- */
+/* The brushed edge is a mask, so any image file works as it is. */
+.photo {
+    position: relative;
+}
+
+.photo img {
+    width: 100%;
+    -webkit-mask: url(../images/studio/brush-1.webp) 0 0 / 100% 100%;
+    mask: url(../images/studio/brush-1.webp) 0 0 / 100% 100%;
+}
+
+figure:nth-of-type(3n + 1) .photo img {
+    -webkit-mask-image: url(../images/studio/brush-2.webp);
+    mask-image: url(../images/studio/brush-2.webp);
+}
+
+figure:nth-of-type(3n + 2) .photo img {
+    -webkit-mask-image: url(../images/studio/brush-3.webp);
+    mask-image: url(../images/studio/brush-3.webp);
+}
+
+.photo::after {
+    inset: 1.6%;
+    background: var(--ink);
+}
+
+.lead {
+    margin-top: 24px;
+}
+
+.wall {
+    margin-top: 28px;
+    columns: 4;
+    column-gap: 22px;
+}
+
+.wall figure {
+    break-inside: avoid;
+    margin-bottom: 26px;
+}
+
+figcaption .pen {
+    display: block;
+    margin: 6px 0 0 8px;
+}
+
+.wall figcaption .soft {
+    display: block;
+    margin: 4px 8px 0;
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
+/* --- Posts ---------------------------------------------------- */
+.post .top {
+    display: block;
+}
+
+h2 + p {
+    margin-top: 8px;
+}
+
+.post h1 {
+    max-width: 16em;
+    margin-top: 14px;
+    font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+}
+
+.post .top > p {
+    max-width: 44em;
+}
+
+.sketch {
+    margin: 20px 0 0;
+    text-align: center;
+}
+
+.sketch img {
+    width: 100%;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 640px);
+    column-gap: 60px;
+    margin-top: 48px;
+}
+
+.toc {
+    position: sticky;
+    top: 28px;
+    align-self: start;
+}
+
+.toc ol {
+    list-style: none;
+}
+
+.toc a {
+    display: block;
+    padding: 7px 0;
+    line-height: 1.3;
+    text-decoration-color: transparent;
+}
+
+.toc a:hover,
+.toc a.active {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+}
+
+.chapter-content {
+    position: relative;
+    font-size: 1.12rem;
+    line-height: 1.58;
+}
+
+.chapter-content > * + * {
+    margin-top: 1.1em;
+}
+
+.chapter-content h2 {
+    margin-top: 1.6em;
+    font-size: 1.85rem;
+}
+
+.chapter-content h3 {
+    margin-top: 1.5em;
+}
+
+.chapter-content :is(ul, ol) {
+    padding-left: 1.2em;
+}
+
+.chapter-content li + li {
+    margin-top: 0.35em;
+}
+
+.chapter-content figure {
+    margin-block: 2em;
+}
+
+.chapter-content figure img {
+    margin: 0 auto;
+    border-radius: 3px;
+}
+
+figcaption {
+    margin-top: 10px;
+    color: var(--soft);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.chapter-content figcaption {
+    text-align: center;
+}
+
+.video iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+blockquote {
+    margin-inline: 0;
+    padding-left: 22px;
+    border-left: 3px solid var(--red);
+}
+
+blockquote footer {
+    display: block;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+code {
+    font: 0.86em/1.6 var(--mono);
+}
+
+pre {
+    padding: 20px 22px;
+    overflow-x: auto;
+    border: 1.6px solid var(--ink);
+    border-radius: 3px 14px 4px 11px / 12px 3px 13px 4px;
+    background: var(--wash);
+}
+
+pre code {
+    font-size: 0.83rem;
+}
+
+.hljs-comment {
+    color: var(--soft);
+}
+
+.hljs-keyword,
+.hljs-meta {
+    color: var(--red);
+}
+
+.hljs-string {
+    color: var(--teal);
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-built_in,
+.hljs-type {
+    color: var(--ochre);
+}
+
+.code-copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    border: 1.5px solid currentColor;
+    border-radius: 3px 8px 4px 7px;
+    background: var(--paper);
+    color: inherit;
+    font: 500 0.85rem/1.3 Jost, sans-serif;
+    cursor: pointer;
+    opacity: 0;
+}
+
+pre:hover .code-copy-btn,
+.code-copy-btn:focus-visible {
+    opacity: 1;
+}
+
+/* hover previews are a chapter feature; notes-core.js adds the box everywhere */
+.ref-pop {
+    display: none;
+}
+
+.next {
+    margin-top: 56px;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/* margin notes: beside the text when there is room, inside it when not */
+aside.pen {
+    margin-bottom: -0.3em;
+    color: var(--red);
+}
+
+@media (min-width: 1160px) {
+    .columns {
+        grid-template-columns: 210px minmax(0, 600px) 190px;
+        column-gap: 50px;
+    }
+
+    aside.pen {
+        position: absolute;
+        left: calc(100% + 56px);
+        width: 200px;
+        margin: 1.2rem 0 0;
+        color: inherit;
+    }
+
+    aside.pen::before {
+        content: '';
+        position: absolute;
+        left: -46px;
+        top: 4px;
+        width: 38px;
+        height: 17px;
+        background: var(--ink);
+        -webkit-mask: url(../images/studio/arrow.svg) 0 0 / contain no-repeat;
+        mask: url(../images/studio/arrow.svg) 0 0 / contain no-repeat;
+    }
+
+    aside.pen:first-child,
+    aside.pen:first-child + * {
+        margin-top: 0;
+    }
+}
+
+/* --- Narrower screens ----------------------------------------- */
+@media (max-width: 1240px) {
+    .top {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .masthead {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .places {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 32px;
+        padding-top: 0;
+        background: none;
+    }
+
+    .places li::before {
+        content: '';
+        display: block;
+        aspect-ratio: 200 / 210;
+        max-width: 230px;
+        background: var(--street) calc(var(--i) * 20%) 0 / 600% 100% no-repeat;
+    }
+
+    .paper {
+        grid-template-columns: 230px minmax(0, 1fr);
+        margin-top: 32px;
+    }
+
+    .paper > :last-child {
+        grid-column: 2;
+        margin-top: 14px;
+    }
+
+    .split {
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .entries {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .entries.wide {
+        grid-template-columns: 1fr;
+    }
+
+    .wall {
+        columns: 3;
+    }
+
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .toc {
+        position: static;
+        margin-bottom: 32px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .about,
+    .split,
+    .paper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .links {
+        column-gap: 16px;
+        font-size: 1.05rem;
+    }
+
+    .top > p {
+        font-size: 1.12rem;
+    }
+
+    /* the room stays large enough to read and slides sideways */
+    .room {
+        margin: 0 calc(-1 * var(--gutter));
+        overflow-x: auto;
+    }
+
+    .stage {
+        width: 860px;
+        margin: -40px 0 0;
+    }
+
+    .slide {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.6rem;
+    }
+
+    .top,
+    .masthead {
+        padding-right: 0;
+    }
+
+    .page > .day-night {
+        top: -36px;
+        right: 4px;
+        width: 54px;
+    }
+
+    .places {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 20px;
+    }
+
+    .places li {
+        display: grid;
+        grid-template-columns: 124px minmax(0, 1fr);
+        column-gap: 18px;
+        padding: 0;
+    }
+
+    .places li::before {
+        grid-row: 1 / span 8;
+    }
+
+    .paper {
+        margin-top: 44px;
+    }
+
+    .paper img {
+        width: 230px;
+    }
+
+    .paper > :last-child {
+        grid-column: 1;
+    }
+
+    .split {
+        row-gap: 14px;
+    }
+
+    .split > img {
+        width: 170px;
+    }
+
+    .news li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entries,
+    .entries.wide {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 28px;
+    }
+
+    .entries li,
+    .entries.wide li {
+        display: grid;
+        grid-template-columns: 124px minmax(0, 1fr);
+        column-gap: 18px;
+        align-items: start;
+    }
+
+    .shelf {
+        --unit: 70px;
+        --row: 318px;
+    }
+
+    .shelf .thing {
+        flex-basis: 45%;
+        height: 190px;
+    }
+
+    .spine h2 {
+        font-size: 1.16rem;
+    }
+
+    .spine p {
+        font-size: 0.92rem;
+    }
+
+    .spine::before {
+        inset: 14px 4px;
+    }
+
+    .wall {
+        columns: 2;
+        column-gap: 14px;
+    }
+
+    .code-copy-btn {
+        opacity: 1;
+    }
+}

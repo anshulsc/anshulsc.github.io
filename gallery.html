@@ -5,339 +5,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="A visual journal by Anshul Singh — photographs from Toronto, the SLPS lab, and elsewhere, arranged on an infinite pannable canvas.">
+        content="A visual journal by Anshul Singh: photographs from Toronto, the SLPS lab, and elsewhere.">
     <meta name="author" content="Anshul Singh">
-    <title>Visuals | Anshul Singh</title>
+    <title>Photos | Anshul Singh</title>
 
     <link rel="canonical" href="https://anshulsc.github.io/gallery.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Visuals — Anshul Singh">
+    <meta property="og:title" content="Photos by Anshul Singh">
     <meta property="og:description"
-        content="A visual journal by Anshul Singh — photographs from Toronto, the SLPS lab, and elsewhere.">
+        content="A visual journal by Anshul Singh: photographs from Toronto, the SLPS lab, and elsewhere.">
     <meta property="og:url" content="https://anshulsc.github.io/gallery.html">
     <meta property="og:image" content="https://anshulsc.github.io/images/og-card.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="stylesheet" href="css/gallery.css">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Reenie+Beanie&display=swap">
+    <link rel="stylesheet" href="css/studio.css">
+    <!-- un-deferred so the right theme is set before first paint -->
+    <script src="js/theme.js"></script>
 </head>
 
 <body>
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top">
+      <div>
+        <h1 class="mark">Photos</h1>
+        <nav class="links" aria-label="Site">
+          <a href="index.html">Home</a>
+          <a href="writing/">Writing</a>
+          <a href="data/my_CV.pdf">CV</a>
+        </nav>
+      </div>
+      <p>Places, walls, food and the odd deer.</p>
+    </header>
 
-    <div class="noise-layer"></div>
-    <a href="index.html" class="back-btn" aria-label="Back to homepage">&larr;</a>
-    <h1 class="gallery-title">Visuals</h1>
-    <div class="scroll-hint">scroll to explore</div>
+    <main>
+        <figure class="lead">
+          <div class="photo"><img src="images/gallery/28.webp" alt="Snowy mountains above a pine forest" width="1400" height="630" fetchpriority="high"></div>
+        </figure>
 
-    <div class="gallery-viewport" id="viewport" tabindex="0"
-        aria-label="Photo gallery — scroll or use arrow keys">
-        <div class="gallery-canvas">
-            <div class="gallery-grid">
+      <!-- One <figure> per photo. The brushed edge and ink frame come from css/studio.css. -->
+      <div class="wall">
+        <figure>
+          <div class="photo"><img src="images/gallery/15.webp" alt="The CN Tower at dusk with a green traffic light in front" width="1050" height="1400" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">CN Tower</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/16.webp" alt="A stairwell covered in a red, black and pink doodle mural" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/11.webp" alt="A red mural of a grey demon behind traffic cones" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/10.webp" alt="A Pulp Fiction T-shirt under a daisy print shirt outside a thrift shop" width="1050" height="1400" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">Kensington Market</span><span class="soft">Pulp Fiction and thrift stores, it's the best place in Toronto. It's just too expressive and diverse.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/2.webp" alt="Green mountains above a valley, one slope scarred by a landslide" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/23.webp" alt="Two deer under a large tree" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/17.webp" alt="Four friends looking down into the camera, the CN Tower behind them" width="1400" height="1050" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">Toronto</span><span class="soft">Near the CN tower, it was fun...</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/20.webp" alt="A plate of roasted vegetables and a bright orange drink" width="1170" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/12.webp" alt="A Gothic stone tower against a blue sky" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/4.webp" alt="A green valley with a few houses under tall clouds" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/22.webp" alt="A person standing by a river, seen from behind" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/14.webp" alt="A lit mural of a face at night, below tower blocks" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/18.webp" alt="A grand stone hotel seen from the street below" width="1050" height="1400" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">Near Union Station</span><span class="soft">Robbery Scene from Dhoom 3 was shot here</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/3.webp" alt="Thin streaks of cloud over a green ridge" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/9.webp" alt="A dessert buffet with rows of small glasses and bowls" width="1400" height="787" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/7.webp" alt="A glazed dragon ornament beside a museum panel on Chinese architecture" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/24.webp" alt="A person with a backpack looking at framed photos on a red wall" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/26.webp" alt="The SLPS lab at a long restaurant table" width="1054" height="1400" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">SLPS Lab Lunch</span><span class="soft">with Prof. Ghader Manafiazer</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/19.webp" alt="A stone building with arched windows under a grey sky" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/1.webp" alt="A street sign against deep blue sky, with orange brick flats behind" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/25.webp" alt="A person eating with chopsticks in a shared kitchen" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/5.webp" alt="A jet bridge and building works at a terminal of Frankfurt Airport" width="1050" height="1400" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">Frankfurt Airport</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/21.webp" alt="A group photo in front of a red brick residence" width="1400" height="1050" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/30.webp" alt="A tall Dalhousie University building under a white sky" width="1050" height="1400" loading="lazy" decoding="async"></div>
+          <figcaption><span class="pen">Dalhousie University</span></figcaption>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/27.webp" alt="Three snapshots: two portraits outdoors and a stone building at dusk" width="787" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+        <figure>
+          <div class="photo"><img src="images/gallery/31.webp" alt="A pink neon sign on a dark building at night" width="1050" height="1400" loading="lazy" decoding="async"></div>
+        </figure>
+      </div>
+    </main>
 
-                <!-- 1.png -->
-                <div class="gallery-item w-2 h-2">
-                    <img src="images/gallery/1.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 2.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/2.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 3.png -->
-                <div class="gallery-item w-2">
-                    <img src="images/gallery/3.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 4.png -->
-                <div class="gallery-item h-2">
-                    <img src="images/gallery/4.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 5.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/5.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 7.png -->
-                <div class="gallery-item w-2">
-                    <img src="images/gallery/7.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 9.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/9.webp" alt="" width="1400" height="787" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 10.png -->
-                <div class="gallery-item h-2">
-                    <img src="images/gallery/10.webp" alt="Kensington Market, Toronto" width="1050" height="1400"
-                        loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Kensington Market</h3>
-                        <p>Pulp Fiction and thrift stores, it's the best place in Toronto. It's just too expressive and diverse.</p>
-                    </div>
-                </div>
-                <!-- 11.png -->
-                <div class="gallery-item w-2 h-2">
-                    <img src="images/gallery/11.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 12.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/12.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 14.png -->
-                <div class="gallery-item w-2">
-                    <img src="images/gallery/14.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 15.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/15.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 16.png -->
-                <div class="gallery-item h-2">
-                    <img src="images/gallery/16.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 17.png -->
-                <div class="gallery-item w-2 h-2">
-                    <img src="images/gallery/17.webp" alt="Toronto, near the CN Tower" width="1400" height="1050"
-                        loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Toronto</h3>
-                        <p>Near the CN tower, it was fun...</p>
-                    </div>
-                </div>
-                <!-- 18.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/18.webp"
-                        alt="Near Union Station, Toronto — a Dhoom 3 filming location" width="1050" height="1400"
-                        loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Near Union Station</h3>
-                        <p>Robbery Scene from Dhoom 3 was shot here</p>
-                    </div>
-                </div>
-                <!-- 19.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/19.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 20.png -->
-                <div class="gallery-item h-2">
-                    <img src="images/gallery/20.webp" alt="" width="1170" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 21.png -->
-                <div class="gallery-item w-2 h-2">
-                    <img src="images/gallery/21.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 22.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/22.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 23.png -->
-                <div class="gallery-item w-2">
-                    <img src="images/gallery/23.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 24.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/24.webp" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 25.png -->
-                <div class="gallery-item h-2">
-                    <img src="images/gallery/25.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 26.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/26.webp" alt="SLPS Lab lunch with Prof. Ghader Manafiazer" width="1054"
-                        height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>SLPS Lab Lunch</h3>
-                        <p>with Prof. Ghader Manafiazer</p>
-                    </div>
-                </div>
-                <!-- 27.png -->
-                <div class="gallery-item w-2">
-                    <img src="images/gallery/27.webp" alt="" width="787" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 28.png -->
-                <div class="gallery-item">
-                    <img src="images/gallery/28.webp" alt="" width="1400" height="630" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 30.JPG -->
-                <div class="gallery-item h-2">
-                    <img src="images/gallery/30.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-                <!-- 31.png -->
-                <div class="gallery-item w-2 h-2">
-                    <img src="images/gallery/31.webp" alt="" width="1050" height="1400" loading="lazy" decoding="async">
-                    <div class="overlay">
-                        <h3>Visuals</h3>
-                        <p>Collection</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const viewport = document.getElementById('viewport');
-        const grid = document.querySelector('.gallery-grid');
-        const originalItems = Array.from(document.querySelectorAll('.gallery-item'));
-
-        function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
-        }
-
-        // Reduced clone count for faster loading (4 instead of 8)
-        const CLONE_COUNT = 4;
-        const fragment = document.createDocumentFragment();
-
-        for (let i = 0; i < CLONE_COUNT; i++) {
-            const batch = shuffle([...originalItems]);
-            batch.forEach(item => {
-                const clone = item.cloneNode(true);
-                // Clones are decorative repeats of the originals: hide them from
-                // assistive tech so each photo is announced only once.
-                clone.setAttribute('aria-hidden', 'true');
-                const img = clone.querySelector('img');
-                if (img) img.alt = '';
-                fragment.appendChild(clone);
-            });
-        }
-
-        grid.appendChild(fragment);
-
-        // Center on load (instant, so no scroll animation to suppress)
-        window.addEventListener('load', () => {
-            const canvas = document.querySelector('.gallery-canvas');
-            const left = (canvas.scrollWidth - window.innerWidth) / 2;
-            const top = (canvas.scrollHeight - window.innerHeight) / 2;
-            viewport.scrollTo({ left, top, behavior: 'auto' });
-        });
-
-        // Drag-to-scroll for desktop. No inertia/rAF loop — dragging maps 1:1 to
-        // scroll offsets, so prefers-reduced-motion only needs the CSS block.
-        let isDragging = false;
-        let startX, startY, scrollLeft, scrollTop;
-
-        viewport.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            startX = e.pageX;
-            startY = e.pageY;
-            scrollLeft = viewport.scrollLeft;
-            scrollTop = viewport.scrollTop;
-            viewport.style.cursor = 'grabbing';
-        });
-
-        viewport.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-            viewport.scrollLeft = scrollLeft - (e.pageX - startX);
-            viewport.scrollTop = scrollTop - (e.pageY - startY);
-        });
-
-        window.addEventListener('mouseup', () => {
-            isDragging = false;
-            viewport.style.cursor = 'grab';
-        });
-
-        // Fade out scroll hint after first interaction
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        viewport.addEventListener('scroll', () => {
-            const hint = document.querySelector('.scroll-hint');
-            if (!hint) return;
-            if (prefersReducedMotion) hint.style.transition = 'none';
-            hint.style.opacity = '0';
-        }, { once: true });
-    </script>
-    <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
-        src="https://gc.zgo.at/count.js"></script>
+    <footer>
+      <img src="images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; Anshul Singh</p>
+    </footer>
+  </div>
+  <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
+    src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>

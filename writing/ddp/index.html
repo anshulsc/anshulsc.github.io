@@ -13,53 +13,64 @@
     <link rel="icon" type="image/png" href="../../images/favicon.png">
     <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
-
     <!-- Highlight.js -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js" integrity="sha384-FWJTgPmIGm1+zpNhubuHRC/ulS1UK7hAZ7qiUUmKD8yGfPcn5ZXYBd2qRgi6L8Tu" crossorigin="anonymous"></script>
 
     <!-- Marked.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="../shared/plain.css">
-
-    <!-- Light/dark theme: script un-deferred so there is no flash -->
-    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=JetBrains+Mono&family=Reenie+Beanie&display=swap">
+    <link rel="stylesheet" href="../../css/studio.css">
+    <!-- un-deferred so the right theme is set before first paint -->
     <script src="../../js/theme.js"></script>
 </head>
 
-<body class="plain">
-    <div class="container">
+<body class="post">
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="../../images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="../../images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top">
+      <nav class="links" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../../writing/">Writing</a>
+        <a href="../../data/my_CV.pdf">CV</a>
+      </nav>
+      <h1 class="mark">Distributed data parallelism</h1>
+      <p>Training across multiple GPUs.<br><span class="soft">May 2024, 10 min read</span></p>
+    </header>
 
-        <header class="site-header">
-            [<a href="../../index.html">Home</a> /
-            <a href="../index.html">Writing</a> /
-            <span class="here">Distributed Data Parallelism</span>]
-        </header>
+    <main>
+      <figure class="sketch">
+        <img class="day" src="../../images/studio/ddp-wide-day.webp" alt="Four graphics cards on a bench, each running its own copy of a neural network, with red threads carrying their gradients to one average" width="1160" height="500" loading="lazy">
+        <img class="night" src="../../images/studio/ddp-wide-night.webp" alt="Four graphics cards on a bench, each running its own copy of a neural network, with red threads carrying their gradients to one average" width="1160" height="500" loading="lazy">
+        <figcaption>One model replica per GPU, with gradients synchronized before each step.</figcaption>
+      </figure>
 
-        <main>
-            <h1>Distributed Data Parallelism — Training Across Multiple GPUs</h1>
+      <div class="columns">
+        <nav class="toc" aria-label="On this page">
+          <strong>On this page</strong>
+          <ol class="toc-list"></ol>
+        </nav>
+        <div>
+          <article class="chapter-content" id="content-target"></article>
+          <p class="next"><a href="../fl/">Next: training models across multiple machines</a></p>
+        </div>
+      </div>
+    </main>
 
-            <article class="chapter-content" id="content-target">
-                <!-- Rendered markdown goes here -->
-            </article>
-        </main>
-
-        <footer class="site-footer">
-            &copy; 2024 Anshul Singh
-        </footer>
-    </div>
+    <footer>
+      <img src="../../images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; 2024 Anshul Singh</p>
+    </footer>
+  </div>
 
     <script id="raw-markdown" type="text/template">
-*May 2024 · Distributed Systems · 10 min read*
-
----
+<aside class="pen">mostly notes to myself</aside>
 
 These notes are mostly for myself to come back and revise these topics, but if they help you I'll be really happy.
 
@@ -80,17 +91,21 @@ In regular single-GPU training, the process is straightforward. Your model sits 
 DDP extends this across multiple GPUs by launching one process per GPU. Each process gets its own copy of the model and optimizer. The trick is keeping all these copies synchronized.
 
 <figure>
-<img src="ddp.jpeg" width="500">
-<figcaption>Figure 1: The DDP process — one model replica per GPU, gradients synchronized before each step.</figcaption>
+<img src="ddp.jpeg" width="500" alt="Diagram of DDP: each GPU holds a replica of the model and the gradients are synchronized">
+<figcaption>Figure 1: The DDP process: one model replica per GPU, gradients synchronized before each step.</figcaption>
 </figure>
 
 Here's what happens during training:
 
 Each GPU works on different data - that's where the "data parallel" part comes from. A distributed sampler paired with your data loader makes sure each GPU gets unique batches.
 
+<aside class="pen">same weights, different batches</aside>
+
 All processes run their forward and backward passes independently. Since they're seeing different data, they compute different gradients.
 
 If you just ran the optimizer now, each GPU would update its parameters differently. You'd end up with different models on each device. Not what we want.
+
+<aside class="pen">this is the whole trick</aside>
 
 So before the optimizer step, DDP synchronizes gradients across all GPUs using a bucketed all-reduce algorithm. This aggregation happens while the backward pass is still running - DDP doesn't wait for all gradients before starting communication. This overlap keeps GPUs busy and avoids idle time.
 
@@ -273,9 +288,9 @@ The changes are minimal. Initialize a process group, wrap your model with DDP, u
 This same pattern scales from a single machine with multiple GPUs to multiple machines. You just change `MASTER_ADDR` to point to your actual master node and make sure your networking is set up properly.
     </script>
 
-    <script src="../shared/notes-core.js"></script>
-    <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
-        src="https://gc.zgo.at/count.js"></script>
+  <script src="../shared/notes-core.js"></script>
+  <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
+    src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>

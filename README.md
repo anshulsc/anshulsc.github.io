@@ -8,18 +8,20 @@ build step; hosted on **GitHub Pages** (custom domain in `CNAME`), so pushing to
 ## Layout
 
 - `index.html`, `books.html`, `gallery.html` — top-level pages
-- `css/` — shared styles; homepage CSS is mostly inline in `index.html`
-- `js/` — site scripts (theme, homepage ornament, notes gate)
-- `images/`, `data/` — imagery and served PDFs (CV, posters, slides)
+- `css/` — `studio.css` styles the homepage, books, photos, writing index and
+  posts; `theme.css` is the dark theme for course chapters
+- `js/` — site scripts (theme, notes gate)
+- `images/`, `data/` — imagery and served PDFs (CV, posters, slides);
+  `images/studio/` holds the drawings, one day and one night version of each
 - `writing/` — the writing section (`writing/index.html` is its index).
   Course series live in the four capital-word dirs (`deep-gen/`,
   `reinforce-llms/`, `cs294-158/`, `reading/`), standalone posts as one folder
   each (`fl/`, `ddp/`, `iit-research/`, `dic-research/`), and `shared/` is the
-  shared engine (skin + renderer) every page uses
+  shared engine (chapter skin + renderer)
 
 Draft/lecture sources (`writing/*/draft-notes/`, `my_notes/`, `raw/`,
-`waterloo-ml/`) are
-gitignored — local working material, deliberately not published.
+`waterloo-ml/`) and
+the scripts that make the drawings (`tools/drawings/`) are gitignored — local working material, deliberately not published.
 
 ## Preview locally
 

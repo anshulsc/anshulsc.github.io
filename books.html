@@ -6,8 +6,6 @@
     <title>Books — Anshul Singh</title>
     <meta name="author" content="Anshul Singh">
 
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/books.css">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <link rel="canonical" href="https://anshulsc.github.io/books.html">
@@ -25,192 +23,101 @@
     <meta name="twitter:description" content="Books Anshul Singh has read recently — a personal reading collection.">
     <meta name="twitter:image" content="https://anshulsc.github.io/images/og-card.png">
 
-  <!-- Light/dark theme: stylesheet last so it wins, script un-deferred so there is no flash -->
-  <link rel="stylesheet" href="css/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Reenie+Beanie&display=swap">
+  <link rel="stylesheet" href="css/studio.css">
+  <!-- un-deferred so the right theme is set before first paint -->
   <script src="js/theme.js"></script>
 </head>
+
 <body>
-<main>
-        <h1>My Reading Collection</h1>
-
-        <p class="intro">
-            <strong>"Not all readers are leaders, but all leaders are readers." — Harry S. Truman</strong><br>
-            Here’s a collection of books I’ve read recently.
-        </p>
-
-        <div class="book-grid">
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/order_of_time.jpg" alt="The Order of Time" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">The Order of Time</h2>
-                    <p class="book-author">Carlo Rovelli</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/hbt.jpg" alt="How I Built This" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">How I Built This</h2>
-                    <p class="book-author">Guy Raz</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/indis.jpg" alt="Indistractable" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Indistractable</h2>
-                    <p class="book-author">Nir Eyal</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/six_extinct.jpg" alt="The Sixth Extinction: An Unnatural History" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">The Sixth Extinction: An Unnatural History</h2>
-                    <p class="book-author">Elizabeth Kolbert </p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/BKS.jpg" alt="The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma " loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">The Body Keeps the Score</h2>
-                    <p class="book-author">Bessel van der Kolk </p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/thaphyp.jpg" alt="The Happiness Hypothesis" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">The Happiness Hypothesis</h2>
-                    <p class="book-author">Jonathan Haidt </p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/IWTY.jpg" alt="I Will Teach You to Be Rich" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">I Will Teach You to Be Rich</h2>
-                    <p class="book-author">Ramit Sethi </p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/limit.jpg" alt="Limitless" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Limitless</h2>
-                    <p class="book-author">Jim Kwik</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/htych.jpg" alt="How to Change Your Mind" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">How to Change Your Mind</h2>
-                    <p class="book-author">Michael Pollan</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/TS.jpg" alt="Talking to Strangers" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Talking to Strangers</h2>
-                    <p class="book-author">Malcolm Gladwell</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/UA.jpg" alt="Unwinding Anxiety" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Unwinding Anxiety</h2>
-                    <p class="book-author">Judson Brewer</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/ADHD.jpg" alt="ADHD 2.0:" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">ADHD 2.0:</h2>
-                    <p class="book-author">Edward M. Hallowell, John J. Ratey</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/IKG.jpg" alt="IKIGAI" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">Ikigai</h2>
-                    <p class="book-author">Héctor García</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/tartw.jpg" alt="The Art of War" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">The Art Of War</h2>
-                    <p class="book-author">Sun Tzu</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/thois.jpg" alt="The Obstacle is the Way" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">The Obstacle is the Way</h2>
-                    <p class="book-author">Ryan Holiday</p>
-                </div>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover">
-                    <img src="images/books_img/how-to-talk-to-anyone.png" alt="How To Talk To Anyone" loading="lazy" decoding="async">
-                </div>
-                <div class="book-info">
-                    <h2 class="book-title">How To Talk To Anyone</h2>
-                    <p class="book-author">Leil Lowndes</p>
-                </div>
-            </div>
-
-        </div>
-    </main>
-    <footer>
-        <nav class="site-nav" aria-label="Site">
-            [<a href="index.html">Home</a> /
-            <a href="writing/">Writing</a> /
-            <a href="books.html" aria-current="page">Books</a> /
-            <a href="gallery.html">Gallery</a> /
-            <a href="data/my_CV.pdf">CV</a>]
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top">
+      <div>
+        <h1 class="mark">Books</h1>
+        <nav class="links" aria-label="Site">
+          <a href="index.html">Home</a>
+          <a href="writing/">Writing</a>
+          <a href="data/my_CV.pdf">CV</a>
         </nav>
+      </div>
+      <p>A collection of books I've read recently.<br><span class="soft">"Not all readers are leaders, but all leaders are readers." Harry S. Truman</span></p>
+    </header>
+
+    <main>
+      <!-- One <li> per book. The colour is taken from its cover, --t is the lettering, --w and --h its size. -->
+      <ul class="shelf">
+        <li style="--c:#26262b;--t:#fff;--w:1.02;--h:0.94">
+          <div class="spine"><h2>The Order of Time</h2><p>Carlo Rovelli</p></div>
+        </li>
+        <li style="--c:#535458;--t:#fff;--w:1.0;--h:0.88">
+          <div class="spine"><h2>How I Built This</h2><p>Guy Raz</p></div>
+        </li>
+        <li style="--c:#eccf35;--t:#14110f;--w:0.92;--h:0.9">
+          <div class="spine"><h2>Indistractable</h2><p>Nir Eyal</p></div>
+        </li>
+        <li style="--c:#bf3527;--t:#fff;--w:1.05;--h:0.98">
+          <div class="spine"><h2>The Sixth Extinction</h2><p>Elizabeth Kolbert</p></div>
+        </li>
+        <li style="--c:#2d679d;--t:#fff;--w:1.08;--h:1">
+          <div class="spine"><h2>The Body Keeps the Score</h2><p>Bessel van der Kolk</p></div>
+        </li>
+        <li style="--c:#1d6a8c;--t:#fff;--w:1.0;--h:0.92">
+          <div class="spine"><h2>The Happiness Hypothesis</h2><p>Jonathan Haidt</p></div>
+        </li>
+        <li style="--c:#2d2d28;--t:#fff;--w:1.06;--h:0.96">
+          <div class="spine"><h2>I Will Teach You to Be Rich</h2><p>Ramit Sethi</p></div>
+        </li>
+        <li style="--c:#22355c;--t:#fff;--w:0.96;--h:0.89">
+          <div class="spine"><h2>Limitless</h2><p>Jim Kwik</p></div>
+        </li>
+        <li class="thing">
+          <img class="day" src="images/studio/globe-day.webp" alt="A globe" width="250" height="250" loading="lazy">
+          <img class="night" src="images/studio/globe-night.webp" alt="A globe" width="250" height="250" loading="lazy">
+        </li>
+        <li class="thing">
+          <img class="day" src="images/studio/gpu-day.webp" alt="A graphics card resting on two books" width="300" height="190" loading="lazy">
+          <img class="night" src="images/studio/gpu-night.webp" alt="A graphics card resting on two books" width="300" height="190" loading="lazy">
+        </li>
+        <li style="--c:#8fc7b4;--t:#14110f;--w:1.06;--h:0.99">
+          <div class="spine"><h2>How to Change Your Mind</h2><p>Michael Pollan</p></div>
+        </li>
+        <li style="--c:#dd6a28;--t:#14110f;--w:1.04;--h:0.92">
+          <div class="spine"><h2>Talking to Strangers</h2><p>Malcolm Gladwell</p></div>
+        </li>
+        <li style="--c:#b4dbe8;--t:#14110f;--w:0.98;--h:0.94">
+          <div class="spine"><h2>Unwinding Anxiety</h2><p>Judson Brewer</p></div>
+        </li>
+        <li style="--c:#f4f1ea;--t:#14110f;--w:0.96;--h:0.89">
+          <div class="spine"><h2>ADHD 2.0</h2><p>Edward M. Hallowell, John J. Ratey</p></div>
+        </li>
+        <li style="--c:#9ccdd6;--t:#14110f;--w:0.92;--h:0.87">
+          <div class="spine"><h2>Ikigai</h2><p>Héctor García</p></div>
+        </li>
+        <li style="--c:#28282b;--t:#fff;--w:0.96;--h:0.91">
+          <div class="spine"><h2>The Art of War</h2><p>Sun Tzu</p></div>
+        </li>
+        <li style="--c:#473d88;--t:#fff;--w:1.06;--h:0.96">
+          <div class="spine"><h2>The Obstacle Is the Way</h2><p>Ryan Holiday</p></div>
+        </li>
+        <li style="--c:#f0bf2a;--t:#14110f;--w:1.02;--h:0.9">
+          <div class="spine"><h2>How to Talk to Anyone</h2><p>Leil Lowndes</p></div>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      <img src="images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; Anshul Singh</p>
     </footer>
-    <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
-        src="https://gc.zgo.at/count.js"></script>
+  </div>
+  <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
+    src="https://gc.zgo.at/count.js"></script>
 </body>
+
 </html>

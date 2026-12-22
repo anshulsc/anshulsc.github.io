@@ -6,8 +6,6 @@
   <title>Anshul Singh — M.Sc. CS, University of Bonn (AI safety, VLMs, world models)</title>
   <meta name="author" content="Anshul Singh">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/home.css">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="canonical" href="https://anshulsc.github.io/">
@@ -46,288 +44,256 @@
     }
   </script>
 
-  <!-- Light/dark theme: stylesheet last so it wins, script un-deferred so there is no flash -->
-  <link rel="stylesheet" href="css/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Reenie+Beanie&display=swap">
+  <link rel="stylesheet" href="css/studio.css">
+  <!-- un-deferred so the right theme is set before first paint -->
   <script src="js/theme.js"></script>
 </head>
 
-<body class="home">
-  <main>
-    <section class="hero" aria-labelledby="site-name">
-      <div class="hero-intro">
-        <h1 class="name" id="site-name">
-          <span>Anshul Singh</span><span class="alias" title="also known as asca"
-            aria-label="also known as asca">[<img src="images/logo.png" alt="asca" width="235" height="95">]</span>
-        </h1>
-        <p>I'm doing my <strong>Master's in Computer Science</strong> at the <strong><a href="https://www.uni-bonn.de/">University of Bonn</a></strong>, working on <strong>AI safety</strong> and the robustness of vision-language and world models. Alongside, I'm a <strong>Research Assistant</strong> with the <strong><a href="https://www.hcds.uni-hamburg.de/">HCDS</a></strong> and <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">LT</a> groups at <strong><a href="https://www.uni-hamburg.de/en.html">University of Hamburg</a></strong>, led by <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/people/chris-biemann.html">Prof. Chris Biemann</a>.</p>
-        <p>Most of my work sits on one gap: what a multimodal model <em>appears</em> to do versus what it actually does. Things I've worked on:</p>
-        <ul>
-          <li><strong>AI safety &amp; robustness</strong> of vision-language and world models</li>
-          <li>Adversarial attacks and defenses for <strong>multimodal LLMs</strong> and <strong>diffusion models</strong></li>
-          <li>Multi-tabular reasoning in <strong>vision-language models</strong></li>
-          <li>LLM-guided <strong>active learning</strong> for multimodal misinformation</li>
-          <li><strong>Multilingual alignment</strong> for low-resource Indic languages</li>
-        </ul>
-        <p>Before Bonn I was a <strong>Research Associate</strong> at <strong><a href="https://www.iisc.ac.in/">IACV Lab, IISc Bangalore</a></strong> with <a href="https://scholar.google.co.in/citations?user=Rscf2pYAAAAJ&hl=en">Prof. Soma Biswas</a>, a research intern with the <strong><a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">LT Group</a></strong> at <a href="https://www.uni-hamburg.de/">Uni Hamburg</a>, and a <strong><a href="https://www.mitacs.ca/en/programs/globalink/globalink-research-internship">MITACS Globalink</a></strong> intern at <a href="https://www.dal.ca/">Dalhousie University</a>. B.E. in Information Technology, <a href="https://puchd.ac.in/">Panjab University</a>.</p>
-        <p>Outside research I travel, take photos, read, and write these notes. I like living light and
-          tinkering with small experiments — always happy to talk.</p>
-        <p class="social-row">[
-          <a href="mailto:anshulsinghchambial@gmail.com" class="social-icon" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a> &nbsp/&nbsp
-          <a href="data/my_CV.pdf" class="social-icon" aria-label="CV (PDF)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z"/><path d="M14 2.5v5h5"/><text x="7.2" y="16.6" font-size="6.4" font-weight="700" fill="currentColor" stroke="none" font-family="inherit">CV</text></svg></a> &nbsp/&nbsp
-          <a href="https://github.com/anshulsc" class="social-icon" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-          &nbsp/&nbsp
-          <a href="https://twitter.com/anshulsc" class="social-icon" aria-label="Twitter/X"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-          &nbsp/&nbsp
-          <a href="https://scholar.google.com/citations?hl=en&user=5vI_nOwAAAAJ" class="social-icon" aria-label="Google Scholar"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3.8 1.2 9.3 12 14.8l8.7-4.35v4.85h2.1V9.3z"/><path d="M5.3 12.15v3.6c0 1.6 3 3.45 6.7 3.45s6.7-1.85 6.7-3.45v-3.6L12 16.6z"/></svg></a> &nbsp/&nbsp
-          <a href="https://www.linkedin.com/in/anshulsc/" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3.86 2.4a2.4 2.4 0 1 1-2.4 2.4 2.4 2.4 0 0 1 2.4-2.4zM1.5 8.1h4.6V22.4H1.5zM8.3 8.1h4.4v2h.06a4.85 4.85 0 0 1 4.37-2.4c4.68 0 5.54 3.07 5.54 7.07v7.6h-4.6v-6.74c0-1.6 0-3.67-2.24-3.67s-2.58 1.75-2.58 3.56v6.86H8.3z"/></svg></a> &nbsp/&nbsp
-          <a href="writing/" class="social-icon" aria-label="Writing/RSS"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.8C10 9.8 14.7 14.5 14.7 21.4"/><path d="M3 2.6c10.6 0 18.4 7.9 18.4 18.8"/><circle cx="5" cy="19" r="2.1" fill="currentColor" stroke="none"/></svg></a>]
-        </p>
+<body>
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top">
+      <div>
+        <h1 class="mark">Anshul Singh</h1>
+        <nav class="links" aria-label="Site">
+          <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
+          <a href="writing/">Writing</a>
+          <a href="data/my_CV.pdf">CV</a>
+        </nav>
       </div>
-      <div class="hero-photo">
-        <div class="profile-photo-wrap">
-          <a href="gallery.html" title="Gallery" aria-label="Visit the photo gallery"><img alt="profile photo"
-              src="images/prof4.webp" width="600" height="600" fetchpriority="high"></a>
-          <a href="gallery.html" class="gallery-peek">📷 Gallery</a>
-        </div>
-      </div>
-    </section>
+      <p>Master's student in computer science at Bonn, research assistant at Hamburg. I work on AI safety: the gap between what a multimodal model appears to do and what it actually does.</p>
+    </header>
 
-    <section aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience & Education</h2>
-      <div class="exp-grid">
-        <div class="exp-card">
-          <a href="https://www.uni-bonn.de/"><img src="images/uni-bonn.jpg" alt="Uni Bonn" width="512" height="512" loading="lazy" decoding="async"></a>
-          <div class="exp-role">M.Sc. Computer Science</div>
-          <div class="exp-org">University of Bonn</div>
-          <div class="exp-date">Apr 2026 – Present</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://www.uni-hamburg.de/en.html"><img src="images/UHH.svg" alt="UHamburg" width="709" height="708" loading="lazy" decoding="async"></a>
-          <div class="exp-role">Research Assistant</div>
-          <div class="exp-org">HCDS & LT Group, UHH</div>
-          <div class="exp-date">Jun 2026 – Present</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://iisc.ac.in/"><img src="images/iisc-176.webp" alt="IISc" width="176" height="176" loading="lazy" decoding="async"></a>
-          <div class="exp-role">Research Associate</div>
-          <div class="exp-org">IISc, Bangalore</div>
-          <div class="exp-date">Aug 2025 – Feb 2026</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://www.uni-hamburg.de/en.html"><img src="images/UHH.svg" alt="UHamburg" width="709" height="708" loading="lazy" decoding="async"></a>
-          <div class="exp-role">Research Intern</div>
-          <div class="exp-org">LT Group, UHH</div>
-          <div class="exp-date">Jan 2025 – Jun 2025</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://www.dal.ca/"><img src="images/dal.jpeg" alt="Dalhousie" width="200" height="200" loading="lazy" decoding="async"></a>
-          <div class="exp-role">Undergrad Researcher</div>
-          <div class="exp-org">Dalhousie University, Halifax</div>
-          <div class="exp-date">Oct 2024 – April 2025</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://www.mitacs.ca/"><img src="images/mitacs.jpeg" alt="mitacs" width="200" height="200" loading="lazy" decoding="async"></a>
-          <div class="exp-role">Research Intern</div>
-          <div class="exp-org">MITACS, Canada</div>
-          <div class="exp-date">June 2024 – Sep 2024</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://www.iitr.ac.in/"><img src="images/IITR.svg" alt="IITR" width="300" height="300" loading="lazy" decoding="async"></a>
-          <div class="exp-role">ML Research Intern</div>
-          <div class="exp-org">IIT, Roorkee</div>
-          <div class="exp-date">June 2023 – July 2023</div>
-        </div>
-        <div class="exp-card">
-          <a href="https://puchd.ac.in/"><img src="images/panjab-176.webp" alt="PU" width="176" height="176" loading="lazy" decoding="async"></a>
-          <div class="exp-role">B.E Information Technology</div>
-          <div class="exp-org">Panjab University</div>
-          <div class="exp-date">Sep 2021 – June 2025</div>
+    <main>
+      <!-- The studio. The canvas and the bookcase are the only way to the photos and books. The whiteboard repeats the nav, the lamps repeat the sun and moon. -->
+      <div class="room">
+        <div class="stage">
+          <img class="day" src="images/studio/studio-day.webp" alt="An ink and marker drawing of an AI research studio: a whiteboard of machine learning notes, three monitors with tables joined by a red thread, a server rack, a machine with a calm screen and tangled wiring, a hanging neural network, a gridworld rug, and a portrait of Anshul split into image patches" width="1280" height="960" loading="lazy">
+          <img class="night" src="images/studio/studio-night.webp" alt="An ink and marker drawing of an AI research studio: a whiteboard of machine learning notes, three monitors with tables joined by a red thread, a server rack, a machine with a calm screen and tangled wiring, a hanging neural network, a gridworld rug, and a portrait of Anshul split into image patches" width="1280" height="960" loading="lazy">
+          <a href="writing/" tabindex="-1" aria-hidden="true" style="left:23.4%;top:24.7%;width:37.5%;height:20.8%"><span class="pen">writing</span></a>
+          <a href="books.html" class="bookcase" style="left:62.9%;top:28.3%;width:12.4%;height:33%"><span class="pen">my books</span></a>
+          <a href="gallery.html" class="canvas" style="left:75.5%;top:30.5%;width:22.3%;height:33.6%"><span class="pen">my photos</span></a>
+          <button type="button" class="day-night" tabindex="-1" aria-hidden="true" style="left:60.2%;top:11%;width:9.2%;height:17.6%"></button>
+          <button type="button" class="day-night" tabindex="-1" aria-hidden="true" style="left:16%;top:22%;width:7.2%;height:13.5%"></button>
+          <p class="pen" style="left:3.4%;top:89.8%">what it appears to do</p>
+          <p class="pen" style="left:18.7%;top:92.3%">what it<br>actually does</p>
         </div>
       </div>
-    </section>
+      <p class="pen slide">slide across for my books and photos</p>
 
-    <section class="news-section" aria-labelledby="news-heading">
-      <h2 class="news-heading" id="news-heading">News & Highlights</h2>
-      <div class="news-card">
-        <ul class="news-list">
-          <li class="news-item">
-            <span class="news-date">Jul 2026</span>
-            <span class="news-badge talk">Talk</span>
-            <span class="news-desc">Gave a talk on <a href="data/talk_alphaalign_bonn.pdf">AlphaAlign: Incentivizing Safety Alignment with Extremely Simplified RL</a> at the AI Safety Seminar, <a href="https://www.uni-bonn.de/">University of Bonn</a>.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Jun 2026</span>
-            <span class="news-badge position">Position</span>
-            <span class="news-desc">Started as Research Assistant at <a href="https://www.hcds.uni-hamburg.de/">HCDS</a> & <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">LT</a> Group, University of Hamburg.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Apr 2026</span>
-            <span class="news-badge award">Education</span>
-            <span class="news-desc">Started M.Sc. in Computer Science at <a href="https://www.uni-bonn.de/">University of Bonn</a>, focusing on AI Safety & Robustness. 🎓</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Mar 2026</span>
-            <span class="news-badge paper">Paper</span>
-            <span class="news-desc">Our paper <a href="https://openaccess.thecvf.com/content/CVPR2026W/PPMisDet/html/Tah_HybridNet_Efficient_Multimodal_Fake_News_Detection_CVPRW_2026_paper.html">HybridNet: Efficient Multimodal Fake News Detection</a> is accepted to PP-MisDet@CVPR 2026! 🎉</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Feb 2026</span>
-            <span class="news-badge paper">Paper</span>
-            <span class="news-desc">Our paper <a href="https://arxiv.org/abs/2512.05959">M4-RAG: A Massive-Scale Multilingual Multi-Cultural Multimodal RAG</a> is accepted at CVPR 2026! 🎉</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Nov 2025</span>
-            <span class="news-badge paper">Paper</span>
-            <span class="news-desc">Our paper <a href="https://openreview.net/forum?id=20wKerGfSD&referrer=%5Bthe%20profile%20of%20Anshul%20Singh%5D(%2Fprofile%3Fid%3D~Anshul_Singh1)#discussion">Lost in Translation and Noise: A Deep Dive into Failure-Mode of VLLMs on Real-World Tables</a> is accepted at NeurIPS Workshop on AI for Tabular Data. <strong>(Oral 🎉)</strong></span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Aug 2025</span>
-            <span class="news-badge paper">Paper</span>
-            <span class="news-desc">Our paper <a href="https://arxiv.org/abs/2506.11684">MTabVQA: Evaluating Multi-Tabular Reasoning of Language Models in Visual Space</a> is accepted at EMNLP 2025 (Findings).</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Aug 2025</span>
-            <span class="news-badge position">Position</span>
-            <span class="news-desc">Started working as Research Associate at <a href="https://sites.google.com/iisc.ac.in/somabiswas/iacv-lab-iisc">IACV Lab</a>, IISc Bangalore.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">May 2025</span>
-            <span class="news-badge paper">Paper</span>
-            <span class="news-desc">Our new preprint, <a href="https://arxiv.org/abs/2506.11684">MTabVQA: Evaluating Multi-Tabular Reasoning of Language Models in Visual Space</a>, is now available on ArXiv.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Jan 2025</span>
-            <span class="news-badge intern">Intern</span>
-            <span class="news-desc">Started a research internship at <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">Language Technology Group</a>, University of Hamburg, Germany.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Oct 2024</span>
-            <span class="news-badge position">Position</span>
-            <span class="news-desc">Started working as undergraduate researcher at <a href="https://web.cs.dal.ca/~tushar/smart/">SMART Lab</a>, Dalhousie University.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Jul 2024</span>
-            <span class="news-badge intern">Intern</span>
-            <span class="news-desc">Selected for <a href="https://www.mitacs.ca/our-programs/globalink-research-internship-students/">Mitacs Globalink Research Internship</a> at Dalhousie University, Nova Scotia, Canada.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Nov 2023</span>
-            <span class="news-badge paper">Paper</span>
-            <span class="news-desc">Our work <a href="https://ieeexplore.ieee.org/document/10306428">Comparative Analysis of State-of-the-Art Attack Detection Models</a> was accepted at 14th International Conference on Computing Communication and Networking Technologies (ICCCNT).</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Jun 2023</span>
-            <span class="news-badge intern">Intern</span>
-            <span class="news-desc">Started a Machine Learning Research Intern at <a href="https://www.iitr.ac.in/">Virtual Labs, IIT Roorkee</a>.</span>
-          </li>
-          <li class="news-item">
-            <span class="news-date">Mar 2022</span>
-            <span class="news-badge position">Position</span>
-            <span class="news-desc">Started working as Project Intern at Design & Innovation Centre, Panjab University.</span>
-          </li>
-        </ul>
-      </div>
-    </section>
+      <section class="about" aria-label="About">
+        <div>
+          <p>I'm doing my <strong>Master's in Computer Science</strong> at the <strong><a href="https://www.uni-bonn.de/">University of Bonn</a></strong>, working on <strong>AI safety</strong> and the robustness of vision-language and world models. Alongside, I'm a <strong>Research Assistant</strong> with the <strong><a href="https://www.hcds.uni-hamburg.de/">HCDS</a></strong> and <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">LT</a> groups at <strong><a href="https://www.uni-hamburg.de/en.html">University of Hamburg</a></strong>, led by <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/people/chris-biemann.html">Prof. Chris Biemann</a>.</p>
+          <p>Before Bonn I was a <strong>Research Associate</strong> at <strong><a href="https://www.iisc.ac.in/">IACV Lab, IISc Bangalore</a></strong> with <a href="https://scholar.google.co.in/citations?user=Rscf2pYAAAAJ&hl=en">Prof. Soma Biswas</a>, a research intern with the <strong><a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">LT Group</a></strong> at <a href="https://www.uni-hamburg.de/">Uni Hamburg</a>, and a <strong><a href="https://www.mitacs.ca/en/programs/globalink/globalink-research-internship">MITACS Globalink</a></strong> intern at <a href="https://www.dal.ca/">Dalhousie University</a>. B.E. in Information Technology, <a href="https://puchd.ac.in/">Panjab University</a>.</p>
+          <p>Outside research I travel, take photos, read, and write these notes. I like living light and tinkering with small experiments, always happy to talk.</p>
+        </div>
+        <div>
+          <h3>Things I've worked on</h3>
+          <ul>
+            <li><strong>AI safety &amp; robustness</strong> of vision-language and world models</li>
+            <li>Adversarial attacks and defenses for <strong>multimodal LLMs</strong> and <strong>diffusion models</strong></li>
+            <li>Multi-tabular reasoning in <strong>vision-language models</strong></li>
+            <li>LLM-guided <strong>active learning</strong> for multimodal misinformation</li>
+            <li><strong>Multilingual alignment</strong> for low-resource Indic languages</li>
+          </ul>
+        </div>
+      </section>
 
-    <section aria-labelledby="research-heading">
-      <h2 id="research-heading">Research</h2>
-      <div class="research-grid">
-        <article class="research-card">
-          <div class="research-media"><img src="images/M4-Rag.webp" alt="M4-RAG" width="1000" height="458" loading="lazy" decoding="async"></div>
-          <div class="research-body">
-            <a href="https://arxiv.org/abs/2512.05959"><strong>M4-RAG: A Massive-Scale Multilingual Multi-Cultural Multimodal RAG</strong></a><br>
-            David Anugraha, Patrick Amadeus Irawan, <strong>Anshul Singh</strong>, En-Shiun Annie Lee, Genta Indra Winata<br>
-            <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</em><br>
-            <a href="https://arxiv.org/abs/2512.05959">Paper</a> / <a
-              href="data/poster_m4rag_cvpr.png">Poster</a>
+      <section id="experience">
+        <h2>Experience &amp; education</h2>
+        <ol class="places">
+        <li style="--i:0">
+          <p class="pen">Bonn</p>
+          <h3>M.Sc. Computer Science</h3>
+          <p><a href="https://www.uni-bonn.de/">University of Bonn</a><br>Apr 2026 – Present</p>
+        </li>
+        <li style="--i:1">
+          <p class="pen">Hamburg</p>
+          <h3>Research Assistant</h3>
+          <p><a href="https://www.uni-hamburg.de/en.html">HCDS &amp; LT Group, UHH</a><br>Jun 2026 – Present</p>
+          <h3>Research Intern</h3>
+          <p><a href="https://www.uni-hamburg.de/en.html">LT Group, UHH</a><br>Jan 2025 – Jun 2025</p>
+        </li>
+        <li style="--i:2">
+          <p class="pen">Bangalore</p>
+          <h3>Research Associate</h3>
+          <p><a href="https://iisc.ac.in/">IISc, Bangalore</a><br>Aug 2025 – Feb 2026</p>
+        </li>
+        <li style="--i:3">
+          <p class="pen">Halifax</p>
+          <h3>Undergrad Researcher</h3>
+          <p><a href="https://www.dal.ca/">Dalhousie University, Halifax</a><br>Oct 2024 – Apr 2025</p>
+          <h3>Research Intern</h3>
+          <p><a href="https://www.mitacs.ca/">MITACS, Canada</a><br>Jun 2024 – Sep 2024</p>
+        </li>
+        <li style="--i:4">
+          <p class="pen">Roorkee</p>
+          <h3>ML Research Intern</h3>
+          <p><a href="https://www.iitr.ac.in/">IIT, Roorkee</a><br>Jun 2023 – Jul 2023</p>
+        </li>
+        <li style="--i:5">
+          <p class="pen">Chandigarh</p>
+          <h3>B.E. Information Technology</h3>
+          <p><a href="https://puchd.ac.in/">Panjab University</a><br>Sep 2021 – Jun 2025</p>
+        </li>
+        </ol>
+      </section>
+
+      <section id="research">
+        <h2>Research</h2>
+      <article class="paper">
+        <img class="day" src="images/studio/m4rag-day.webp" alt="A bookcase with a ladder, and a globe" width="292" height="260" loading="lazy">
+        <img class="night" src="images/studio/m4rag-night.webp" alt="A bookcase with a ladder, and a globe" width="292" height="260" loading="lazy">
+        <div>
+          <h3><a href="https://arxiv.org/abs/2512.05959">M4-RAG: A Massive-Scale Multilingual Multi-Cultural Multimodal RAG</a></h3>
+          <p>David Anugraha, Patrick Amadeus Irawan, <strong>Anshul Singh</strong>, En-Shiun Annie Lee, Genta Indra Winata</p>
+          <p class="soft">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</p>
+          <p class="links"><a href="https://arxiv.org/abs/2512.05959">Paper</a> <a href="data/poster_m4rag_cvpr.png">Poster</a></p>
+        </div>
+        <div>
+          <p class="gist">Looking things up across 42 languages and 56 dialects.</p>
+          <details>
+            <summary>Abstract</summary>
             <p>We introduce M4-RAG, a massive-scale benchmark covering 42 languages and 56 dialects with over 80,000 culturally diverse image-question pairs to evaluate retrieval-augmented VQA. Our systematic evaluation reveals that while RAG consistently benefits smaller Vision-Language Models (VLMs), it fails to scale to larger models and often degrades their performance, exposing a critical mismatch between model size and current retrieval effectiveness.</p>
-          </div>
-        </article>
-        <article class="research-card">
-          <div class="research-media"><img src="images/HybridNet.webp" alt="HybridNet" width="1000" height="360" loading="lazy" decoding="async"></div>
-          <div class="research-body">
-            <a href="https://openaccess.thecvf.com/content/CVPR2026W/PPMisDet/html/Tah_HybridNet_Efficient_Multimodal_Fake_News_Detection_CVPRW_2026_paper.html"><strong>HybridNet:
-                Efficient Multimodal Fake News Detection</strong></a><br>
-            Shreyas Kumar Tah, <strong>Anshul Singh</strong>, Prajeet Katari,  et al.<br>
-            <em>PP-MisDet@CVPR, 2026</em><br>
-            <p>We propose HybridNet, a data-efficient framework that leverages hybrid active learning to select
-              the most informative samples, drastically reducing labeling cost. We also propose a lightweight
-              Reasoning-Aware Classifier (RAC) for challenging cases, which combines Vision–Language Model (VLM)
-              features with reasoning from a Multimodal Large Language Model (MLLM) to further improve detection
-              performance and provide human- interpretable explanations.</p>
-          </div>
-        </article>
-        <article class="research-card">
-          <div class="research-media"><img src="images/mtabvqa.webp" alt="MTabVQA" width="1000" height="631" loading="lazy" decoding="async"></div>
-          <div class="research-body">
-            <a href="https://aclanthology.org/2025.findings-emnlp.1083/"><strong>MTabVQA: Evaluating Multi-Tabular
-                Reasoning of Language
-                Models in Visual Space</strong></a><br>
-            <strong>Anshul Singh</strong>, <a
-              href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/people/chris-biemann.html">Chris Biemann</a>, Jan
-            Strich<br>
-            <em>Empirical Methods of Natural Language Processing (EMNLP), 2025 Findings</em><br>
-            <a href="https://arxiv.org/abs/2506.11684">Paper</a> / <a
-              href="https://huggingface.co/mtabvqa">Dataset</a> / <a
-              href="data/poster_mtabqa_emnlp.pdf">Poster</a>
-            <p>In this work, we address a critical gap in Vision-Language Model (VLM) evaluation by introducing
-              MTabVQA, a novel benchmark for multi-tabular visual question answering. Our benchmark comprises
-              3,745 complex question-answer pairs that require multi-hop reasoning across several visually
-              rendered table images, simulating real-world documents. We benchmark state-of-the-art VLMs,
-              revealing significant limitations in their ability to reason over complex visual data. To address
-              this, we release MTabVQA-Instruct, a large-scale instruction-tuning dataset. Our experiments
-              demonstrate that fine-tuning with our dataset substantially improves VLM performance, bridging the
-              gap between existing benchmarks that rely on single or non-visual tables.</p>
-          </div>
-        </article>
-        <article class="research-card">
-          <div class="research-media"><img src="images/cot.webp"
-              alt="IoT Intrusion Detection Analysis" width="800" height="800" loading="lazy" decoding="async"></div>
-          <div class="research-body">
-            <a href="https://doi.org/10.1109/ICCCNT56998.2023.10306428"><strong>Comparative Analysis of
-                State-of-the-Art Attack Detection Models</strong></a><br>
-            Priyanka Kumari, Veenu Mangat, and <strong>Anshul Singh</strong><br>
-            <em>14th International Conference on Computing Communication and Networking Technologies (ICCCNT),
-              2023</em><br>
-            <a href="https://doi.org/10.1109/ICCCNT56998.2023.10306428">Paper</a>
-            <p>In this work, we address the growing security challenges in IoT networks by conducting a
-              comprehensive comparative analysis of machine learning classifiers for intrusion detection. We
-              evaluated five distinct models on two real-world IoT network traffic datasets to identify the most
-              effective algorithms for detecting malicious activity. Our findings show that tree-based models,
-              specifically Random Forest and Decision Trees, deliver outstanding performance, achieving accuracies
-              exceeding 99%. This research provides a clear benchmark and practical guidance for developing robust
-              and high-performance security systems to protect vulnerable IoT environments.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+          </details>
+        </div>
+      </article>
+      <article class="paper">
+        <img class="day" src="images/studio/hybridnet-day.webp" alt="A stack of newspapers with two of them labelled" width="292" height="260" loading="lazy">
+        <img class="night" src="images/studio/hybridnet-night.webp" alt="A stack of newspapers with two of them labelled" width="292" height="260" loading="lazy">
+        <div>
+          <h3><a href="https://openaccess.thecvf.com/content/CVPR2026W/PPMisDet/html/Tah_HybridNet_Efficient_Multimodal_Fake_News_Detection_CVPRW_2026_paper.html">HybridNet: Efficient Multimodal Fake News Detection</a></h3>
+          <p>Shreyas Kumar Tah, <strong>Anshul Singh</strong>, Prajeet Katari, et al.</p>
+          <p class="soft">PP-MisDet@CVPR, 2026</p>
+        </div>
+        <div>
+          <p class="gist">Catching fake news with far fewer labels.</p>
+          <details>
+            <summary>Abstract</summary>
+            <p>We propose HybridNet, a data-efficient framework that leverages hybrid active learning to select the most informative samples, drastically reducing labeling cost. We also propose a lightweight Reasoning-Aware Classifier (RAC) for challenging cases, which combines Vision–Language Model (VLM) features with reasoning from a Multimodal Large Language Model (MLLM) to further improve detection performance and provide human-interpretable explanations.</p>
+          </details>
+        </div>
+      </article>
+      <article class="paper">
+        <img class="day" src="images/studio/lost-day.webp" alt="An easel with a crooked, noisy table" width="292" height="260" loading="lazy">
+        <img class="night" src="images/studio/lost-night.webp" alt="An easel with a crooked, noisy table" width="292" height="260" loading="lazy">
+        <div>
+          <h3><a href="https://arxiv.org/abs/2511.17238">Lost in Translation and Noise: A Deep Dive into the Failure Modes of VLMs on Real-World Tables</a></h3>
+          <p><strong>Anshul Singh</strong>, Rohan Chaudhary, Gagneet Singh, Abhay Kumar</p>
+          <p class="soft">EurIPS Workshop on AI for Tabular Data, 2025 (Oral)</p>
+          <p class="links"><a href="https://arxiv.org/abs/2511.17238">Paper</a></p>
+        </div>
+        <div>
+          <p class="gist">Why vision-language models fail on messy real tables.</p>
+          <details>
+            <summary>Summary</summary>
+            <p>We introduce MirageTVQA, a benchmark of nearly 60,000 question-answer pairs in 24 languages, over tables rendered with the kind of noise real scans have. The best models lose more than 35% of their performance once that noise appears, and they reason better in English than in the other languages.</p>
+          </details>
+        </div>
+      </article>
+      <article class="paper">
+        <img class="day" src="images/studio/mtabvqa-day.webp" alt="Three monitors showing tables, joined by a red thread" width="292" height="260" loading="lazy">
+        <img class="night" src="images/studio/mtabvqa-night.webp" alt="Three monitors showing tables, joined by a red thread" width="292" height="260" loading="lazy">
+        <div>
+          <h3><a href="https://aclanthology.org/2025.findings-emnlp.1083/">MTabVQA: Evaluating Multi-Tabular Reasoning of Language Models in Visual Space</a></h3>
+          <p><strong>Anshul Singh</strong>, <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/people/chris-biemann.html">Chris Biemann</a>, Jan Strich</p>
+          <p class="soft">Empirical Methods of Natural Language Processing (EMNLP), 2025 Findings</p>
+          <p class="links"><a href="https://arxiv.org/abs/2506.11684">Paper</a> <a href="https://huggingface.co/mtabvqa">Dataset</a> <a href="data/poster_mtabqa_emnlp.pdf">Poster</a></p>
+        </div>
+        <div>
+          <p class="gist">Questions whose answer sits across several tables.</p>
+          <details>
+            <summary>Abstract</summary>
+            <p>In this work, we address a critical gap in Vision-Language Model (VLM) evaluation by introducing MTabVQA, a novel benchmark for multi-tabular visual question answering. Our benchmark comprises 3,745 complex question-answer pairs that require multi-hop reasoning across several visually rendered table images, simulating real-world documents. We benchmark state-of-the-art VLMs, revealing significant limitations in their ability to reason over complex visual data. To address this, we release MTabVQA-Instruct, a large-scale instruction-tuning dataset. Our experiments demonstrate that fine-tuning with our dataset substantially improves VLM performance, bridging the gap between existing benchmarks that rely on single or non-visual tables.</p>
+          </details>
+        </div>
+      </article>
+      <article class="paper">
+        <img class="day" src="images/studio/iot-day.webp" alt="A decision tree over a router, a camera and other small devices" width="292" height="260" loading="lazy">
+        <img class="night" src="images/studio/iot-night.webp" alt="A decision tree over a router, a camera and other small devices" width="292" height="260" loading="lazy">
+        <div>
+          <h3><a href="https://doi.org/10.1109/ICCCNT56998.2023.10306428">Comparative Analysis of State-of-the-Art Attack Detection Models</a></h3>
+          <p>Priyanka Kumari, Veenu Mangat, and <strong>Anshul Singh</strong></p>
+          <p class="soft">14th International Conference on Computing Communication and Networking Technologies (ICCCNT), 2023</p>
+          <p class="links"><a href="https://doi.org/10.1109/ICCCNT56998.2023.10306428">Paper</a></p>
+        </div>
+        <div>
+          <p class="gist">Which of five models best spots attacks on IoT networks. The trees won.</p>
+          <details>
+            <summary>Abstract</summary>
+            <p>In this work, we address the growing security challenges in IoT networks by conducting a comprehensive comparative analysis of machine learning classifiers for intrusion detection. We evaluated five distinct models on two real-world IoT network traffic datasets to identify the most effective algorithms for detecting malicious activity. Our findings show that tree-based models, specifically Random Forest and Decision Trees, deliver outstanding performance, achieving accuracies exceeding 99%. This research provides a clear benchmark and practical guidance for developing robust and high-performance security systems to protect vulnerable IoT environments.</p>
+          </details>
+        </div>
+      </article>
+      </section>
 
-    <section class="reading-section" aria-labelledby="reading-heading">
-      <h2 id="reading-heading">Reading</h2>
-      <p class="reading-intro">Papers I've read properly. Notes, drafts and thoughts are mine; the ghostwriting
-        is Claude's. <a href="writing/reading/index.html">Reading list →</a></p>
-    </section>
-  </main>
+      <section class="split" id="news">
+        <h2>News</h2>
+        <div>
+        <ul class="news">
+          <li><span class="soft">Jul 2026</span><span>Gave a talk on <a href="data/talk_alphaalign_bonn.pdf">AlphaAlign: Incentivizing Safety Alignment with Extremely Simplified RL</a> at the AI Safety Seminar, <a href="https://www.uni-bonn.de/">University of Bonn</a>.</span></li>
+          <li><span class="soft">Jun 2026</span><span>Started as Research Assistant at <a href="https://www.hcds.uni-hamburg.de/">HCDS</a> &amp; <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">LT</a> Group, University of Hamburg.</span></li>
+          <li><span class="soft">Apr 2026</span><span>Started M.Sc. in Computer Science at <a href="https://www.uni-bonn.de/">University of Bonn</a>, focusing on AI Safety &amp; Robustness. 🎓</span></li>
+          <li><span class="soft">Mar 2026</span><span>Our paper <a href="https://openaccess.thecvf.com/content/CVPR2026W/PPMisDet/html/Tah_HybridNet_Efficient_Multimodal_Fake_News_Detection_CVPRW_2026_paper.html">HybridNet: Efficient Multimodal Fake News Detection</a> is accepted to PP-MisDet@CVPR 2026! 🎉</span></li>
+          <li><span class="soft">Feb 2026</span><span>Our paper <a href="https://arxiv.org/abs/2512.05959">M4-RAG: A Massive-Scale Multilingual Multi-Cultural Multimodal RAG</a> is accepted at CVPR 2026! 🎉</span></li>
+          <li><span class="soft">Nov 2025</span><span>Our paper <a href="https://openreview.net/forum?id=20wKerGfSD&referrer=%5Bthe%20profile%20of%20Anshul%20Singh%5D(%2Fprofile%3Fid%3D~Anshul_Singh1)#discussion">Lost in Translation and Noise: A Deep Dive into Failure-Mode of VLLMs on Real-World Tables</a> is accepted at the EurIPS 2025 Workshop on AI for Tabular Data. <strong>(Oral 🎉)</strong></span></li>
+          <li><span class="soft">Aug 2025</span><span>Our paper <a href="https://arxiv.org/abs/2506.11684">MTabVQA: Evaluating Multi-Tabular Reasoning of Language Models in Visual Space</a> is accepted at EMNLP 2025 (Findings).</span></li>
+        </ul>
+        <details>
+          <summary>Earlier news</summary>
+          <ul class="news">
+            <li><span class="soft">Aug 2025</span><span>Started working as Research Associate at <a href="https://sites.google.com/iisc.ac.in/somabiswas/iacv-lab-iisc">IACV Lab</a>, IISc Bangalore.</span></li>
+            <li><span class="soft">May 2025</span><span>Our new preprint, <a href="https://arxiv.org/abs/2506.11684">MTabVQA: Evaluating Multi-Tabular Reasoning of Language Models in Visual Space</a>, is now available on ArXiv.</span></li>
+            <li><span class="soft">Jan 2025</span><span>Started a research internship at <a href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html">Language Technology Group</a>, University of Hamburg, Germany.</span></li>
+            <li><span class="soft">Oct 2024</span><span>Started working as undergraduate researcher at <a href="https://web.cs.dal.ca/~tushar/smart/">SMART Lab</a>, Dalhousie University.</span></li>
+            <li><span class="soft">Jul 2024</span><span>Selected for <a href="https://www.mitacs.ca/our-programs/globalink-research-internship-students/">Mitacs Globalink Research Internship</a> at Dalhousie University, Nova Scotia, Canada.</span></li>
+            <li><span class="soft">Nov 2023</span><span>Our work <a href="https://ieeexplore.ieee.org/document/10306428">Comparative Analysis of State-of-the-Art Attack Detection Models</a> was accepted at 14th International Conference on Computing Communication and Networking Technologies (ICCCNT).</span></li>
+            <li><span class="soft">Jun 2023</span><span>Started a Machine Learning Research Intern at <a href="https://www.iitr.ac.in/">Virtual Labs, IIT Roorkee</a>.</span></li>
+            <li><span class="soft">Mar 2022</span><span>Started working as Project Intern at Design &amp; Innovation Centre, Panjab University.</span></li>
+          </ul>
+        </details>
+        </div>
+      </section>
 
-  <!-- Footer -->
-  <footer id="footer">
-    <img class="footer-mark" src="images/logo.png" alt="asca" width="235" height="95" loading="lazy" decoding="async">
-    <nav class="site-nav" aria-label="Site">
-      [<a href="index.html" aria-current="page">Home</a> /
-      <a href="writing/">Writing</a> /
-      <a href="books.html">Books</a> /
-      <a href="gallery.html">Gallery</a> /
-      <a href="data/my_CV.pdf">CV</a>]
-    </nav>
-    <p>&copy; Anshul Singh</p>
-  </footer>
+      <section class="split center">
+        <img class="day" src="images/studio/reading-day.webp" alt="A stack of papers under a magnifying glass" width="270" height="205" loading="lazy">
+        <img class="night" src="images/studio/reading-night.webp" alt="A stack of papers under a magnifying glass" width="270" height="205" loading="lazy">
+        <div>
+          <h2>Reading</h2>
+          <p>Papers I've read properly. Notes, drafts and thoughts are mine; the ghostwriting is Claude's. <a href="writing/reading/index.html">Reading list</a></p>
+        </div>
+      </section>
 
-  <!-- The Loop — Möbius strip ornament (click to unwind back to top) -->
-  <div id="visual-canvas" role="button" tabindex="0" aria-label="Back to top"
-    title="the loop — click to unwind"></div>
-  <script src="js/ornament.js" defer></script>
-    <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
-        src="https://gc.zgo.at/count.js"></script>
+      <section class="split center">
+        <img class="day" src="images/studio/chair-day.webp" alt="An empty teal chair" width="215" height="205" loading="lazy">
+        <img class="night" src="images/studio/chair-night.webp" alt="An empty teal chair" width="215" height="205" loading="lazy">
+        <div>
+          <h2>Always happy to talk</h2>
+          <nav class="links" aria-label="Contact">
+            <a href="mailto:anshulsinghchambial@gmail.com">Email</a>
+            <a href="https://github.com/anshulsc">GitHub</a>
+            <a href="https://scholar.google.com/citations?hl=en&user=5vI_nOwAAAAJ">Scholar</a>
+            <a href="https://twitter.com/anshulsc">Twitter</a>
+            <a href="https://www.linkedin.com/in/anshulsc/">LinkedIn</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; Anshul Singh</p>
+    </footer>
+  </div>
+  <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
+    src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>
