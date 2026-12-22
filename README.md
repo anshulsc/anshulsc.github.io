@@ -8,8 +8,8 @@ build step; hosted on **GitHub Pages** (custom domain in `CNAME`), so pushing to
 ## Layout
 
 - `index.html`, `books.html`, `gallery.html` — top-level pages
-- `css/` — `studio.css` styles the homepage, books, photos, writing index and
-  posts; `theme.css` is the dark theme for course chapters
+- `css/` — `studio.css` styles every page, day and night; course chapters add
+  `writing/shared/plain.css` for maths, tables and figures
 - `js/` — site scripts (theme, notes gate)
 - `images/`, `data/` — imagery and served PDFs (CV, posters, slides);
   `images/studio/` holds the drawings, one day and one night version of each

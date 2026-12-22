@@ -23,7 +23,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono&family=Reenie+Beanie&display=swap">
 
     <!-- KaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -34,37 +34,46 @@
     <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
 
     <!-- Styles -->
+    <link rel="stylesheet" href="../../css/studio.css">
     <link rel="stylesheet" href="../shared/plain.css">
-
-    <!-- Light/dark theme: script un-deferred so there is no flash -->
-    <link rel="stylesheet" href="../../css/theme.css">
+    <!-- un-deferred so the right theme is set before first paint -->
     <script src="../../js/theme.js"></script>
 </head>
 
-<body class="plain">
-    <div class="container">
+<body class="post notes">
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="../../images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="../../images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top">
+      <nav class="links" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../../writing/">Writing</a>
+        <a href="../../data/my_CV.pdf">CV</a>
+      </nav>
+      <h1 class="mark">Causal tracing of object representations in LVLMs</h1>
+      <p>A paper from my <a href="index.html">reading list</a>, filed under <a href="interpretability.html">mechanistic interpretability</a></p>
+    </header>
 
-        <header class="site-header">
-            [<a href="../../index.html">Home</a> /
-            <a href="../index.html">Writing</a> /
-            <a href="index.html">Reading list</a> /
-            <a href="interpretability.html">Interpretability</a> /
-            <span class="here">Causal tracing in LVLMs</span>]
-        </header>
+    <main class="columns">
+      <nav class="toc" aria-label="On this page">
+        <details open>
+          <summary>On this page</summary>
+          <ol class="toc-list"></ol>
+        </details>
+      </nav>
+      <div>
+        <article class="chapter-content" id="content-target"></article>
+        <p class="next"><a href="interpretability.html">More on mechanistic interpretability</a></p>
+      </div>
+    </main>
 
-        <main>
-            <h1>Causal tracing of object representations in LVLMs</h1>
-
-            <article class="chapter-content" id="content-target">
-                <!-- Rendered markdown goes here -->
-            </article>
-
-        </main>
-
-        <footer class="site-footer">
-            &copy; 2026 Anshul Singh
-        </footer>
-    </div>
+    <footer>
+      <img src="../../images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; 2026 Anshul Singh</p>
+    </footer>
+  </div>
 
     <script id="raw-markdown" type="text/template">
 Li, Ye, Feng, Zhong, Ma, Feng et al. · [arXiv:2511.05923](https://arxiv.org/abs/2511.05923), Nov 2025 · AAAI 2026 Oral · mechanistic interpretability for vision-language models, and the training-free hallucination fix that falls out of it

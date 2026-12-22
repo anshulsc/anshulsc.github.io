@@ -15,7 +15,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400;1,500&family=JetBrains+Mono&family=Reenie+Beanie&display=swap">
 
     <!-- KaTeX -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
@@ -24,7 +24,6 @@
         src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 
     <!-- Highlight.js -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" integrity="sha384-eFTL69TLRZTkNfYZOLM+G04821K1qZao/4QLJbet1pP4tcF+fdXq/9CdqAbWRl/L" crossorigin="anonymous">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha384-F/bZzf7p3Joyp5psL90p/p89AZJsndkSoGwRpXcZhleCWhd8SnRuoYo4d0yirjJp" crossorigin="anonymous"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js" integrity="sha384-FWJTgPmIGm1+zpNhubuHRC/ulS1UK7hAZ7qiUUmKD8yGfPcn5ZXYBd2qRgi6L8Tu" crossorigin="anonymous"></script>
 
@@ -32,37 +31,48 @@
     <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js" integrity="sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+" crossorigin="anonymous"></script>
 
     <!-- Styles -->
+    <link rel="stylesheet" href="../../css/studio.css">
     <link rel="stylesheet" href="../shared/plain.css">
-
-    <!-- Light/dark theme: script un-deferred so there is no flash -->
-    <link rel="stylesheet" href="../../css/theme.css">
+    <!-- un-deferred so the right theme is set before first paint -->
     <script src="../../js/theme.js"></script>
     <!-- Passphrase gate for this notes series -->
     <script src="../../js/gate.js"></script>
 </head>
 
-<body class="plain">
-    <div class="container">
+<body class="post notes">
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="../../images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="../../images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top">
+      <nav class="links" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../../writing/">Writing</a>
+        <a href="../../data/my_CV.pdf">CV</a>
+      </nav>
+      <h1 class="mark">The Classifier View, Conditional GANs &amp; CycleGAN</h1>
+      <p>Chapter 5 of my <a href="index.html">deep generative models notes</a></p>
+    </header>
 
-        <header class="site-header">
-            [<a href="../../index.html">Home</a> /
-            <a href="../index.html">Writing</a> /
-            <a href="index.html">DGM notes</a> /
-            <span class="here">The Classifier View, Conditional GANs &amp; CycleGAN</span>]
-        </header>
+    <main class="columns">
+      <nav class="toc" aria-label="On this page">
+        <details open>
+          <summary>On this page</summary>
+          <ol class="toc-list"></ol>
+        </details>
+      </nav>
+      <div>
+        <article class="chapter-content" id="content-target"></article>
+        <p class="next"><a href="index.html">All the chapters</a></p>
+      </div>
+    </main>
 
-        <main data-ch="5">
-            <h1>The Classifier View, Conditional GANs &amp; CycleGAN</h1>
-
-            <article class="chapter-content" id="content-target">
-                <!-- Rendered markdown goes here -->
-            </article>
-        </main>
-
-        <footer class="site-footer">
-            &copy; 2026 Anshul Singh
-        </footer>
-    </div>
+    <footer>
+      <img src="../../images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; 2026 Anshul Singh</p>
+    </footer>
+  </div>
 
     <script id="raw-markdown" type="text/template">
 *Ch.4 derived the GAN from convex duality and left it there, a correct objective with no intuition attached. This one goes the other way round: a GAN is a generator being tutored by a classifier, and taking that view seriously raises a question the maths never had to face — why must the classifier keep retraining?*

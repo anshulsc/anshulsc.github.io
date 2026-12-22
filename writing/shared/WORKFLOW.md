@@ -125,7 +125,7 @@ so `dist-train` is 30 notes rather than the 12 first proposed.
 ```
 writing/shared/          ← shared by every course
 ├─ WORKFLOW.md          this file
-├─ plain.css            the house skin — see §6.1
+├─ plain.css            maths, tables, figures, widgets — see §6.1
 └─ notes-core.js        markdown render, section anchors, copy buttons
 
 writing/<series>/           ← one folder per course, directly under writing/
@@ -138,41 +138,33 @@ writing/<series>/           ← one folder per course, directly under writing/
 
 ### 6.1 The skin
 
-The notes are personal, so as of 19 August 2026 they are styled to read like a
-notebook rather than a publication — the model is
-<https://victorlecomte.com/notes/>. `plain.css` is the whole of it and every new
-series uses it: set `<body class="plain">`, load `../shared/plain.css`, and load
-nothing else of the old stylesheets. Fira Sans 300, plain `#2a7ae2` links, one
-780px column. No cards, no borders, no background shading, no topic tags, no
-hero, no reading times, no sidebar TOC, no prev/next.
+Since 22 December 2026 the notes share the studio design with the rest of the
+site; the notebook skin of 19 August 2026 is gone. A chapter or paper note is
+`<body class="post notes">` and loads `css/studio.css`, then
+`../shared/plain.css`, which only adds what chapters need: maths, tables,
+figures, widgets, part breaks and the reference previews. Copy an existing
+chapter's `<head>` and header. Still no cards, no topic tags, no reading times,
+no prev/next. "On this page" is a folding list, closed on phones.
 
-What survives survives because it teaches: figures, widgets, KaTeX, code, and
-the `§10` / `Ch.9, §10` cross-reference popovers. Widgets are the one element
-allowed a frame; name the mount `<div class="note-widget" id="widget-x">`
-(`.dgm-widget` is the older alias and is styled identically).
+Figures, widgets, KaTeX, code and the `§10` / `Ch.9, §10` cross-reference
+popovers are what the page is for. Name a widget's mount
+`<div class="note-widget" id="widget-x">` (`.dgm-widget` is the older alias and
+is styled identically). SVG figures take their colours from the `--fig-*` tokens
+in `plain.css`, day and night. On phones, wide maths, tables, code and figures
+scroll inside their own box.
 
-**The index is a link tree, not a syllabus.** `<h2>` per theme, then a flat
-`<ul>` of chapter links with an optional `<span class="gloss">`. An entry with
-no link and `class="todo"` is a note not yet written — the gaps are deliberately
-part of the map, which is how you can see what the series is still missing.
-
-Every series is on it — `deep-gen`, `cs294-158`, and, since 26 September 2026,
-`reinforce-llms` too; its old `rl-notes-style.css` skin was deleted in the same
-cleanup.
+**The index is a link tree, not a syllabus.** `<body class="series">`, one
+`<section class="split">` per theme with an `<ol class="chapters">` of entries:
+a linked `<h3>` and an optional one-line gloss. An entry with no link and
+`class="pen"` is a note not yet written, shown in handwriting: the gaps are
+deliberately part of the map, which is how you can see what the series is still
+missing.
 
 One trap worth knowing: the `#sec-N` anchors that every cross-reference targets
 are generated in JS, and used to be created inside `initTOC`, which returns
-early when there is no `.toc-list`. Dropping the sidebar therefore broke every
+early when there is no `.toc-list`. A page without that list therefore lost every
 `§N` link silently. `notes-core.js` now builds them in a separate
 `initSectionAnchors()`; keep it that way.
-
-**Housekeeping, settled 26 September 2026:** the card-era per-series
-stylesheets that no page pointed at — `deep-gen/dgm-notes-style.css`,
-`cs294-158/cs294-notes-style.css`, `notes/notes-core.css` — are deleted, as is
-`reinforce_LLMs/rl-notes-style.css` now that every series is on the plain skin.
-Dark styling for notes pages is handled entirely by `plain.css`'s own
-`[data-theme="dark"] body.plain` block; `css/theme.css` no longer carries any
-series rules.
 
 ## 7. Done means
 
@@ -182,4 +174,4 @@ series rules.
 - At least one figure, and one widget or worked micro-example.
 - It closes with the thing that would otherwise be forgotten in a month.
 - Reading time measured, not guessed.
-- Holds at 390 px; math scrolls instead of breaking the page.
+- Holds at 320 px; math scrolls instead of breaking the page.

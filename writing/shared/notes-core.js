@@ -65,7 +65,8 @@
             var li = document.createElement('li');
             var a = document.createElement('a');
             a.href = '#' + h.id;
-            a.textContent = h.textContent.replace(/^[\d]+\.\s*/, ''); // strip leading numbers
+            // the heading as rendered, maths included, without its anchor and number
+            a.innerHTML = h.innerHTML.replace(/^(<span id="sec-\d+"[^>]*><\/span>)?\d+\.\s*/, '');
             a.addEventListener('click', function (e) {
                 e.preventDefault();
                 var target = document.getElementById(h.id);
@@ -77,6 +78,9 @@
             li.appendChild(a);
             tocList.appendChild(li);
         });
+
+        // beside the text it stays open; above it, on a phone, it starts folded
+        tocList.closest('details').open = innerWidth > 1000;
 
         // Highlight active section on scroll
         var tocLinks = tocList.querySelectorAll('a');

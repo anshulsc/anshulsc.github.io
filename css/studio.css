@@ -1,6 +1,5 @@
 /* ===========================================================
-   Studio — the ink-and-marker look shared by the home page,
-   writing index, books, photos and the short posts.
+   Studio — the ink-and-marker look of the whole site.
 
    Day and night are two sets of drawings on two papers. Every
    drawing is a pair of <img class="day"> / <img class="night">;
@@ -8,8 +7,8 @@
    The drawings fade to --paper at their edges: change --paper
    and the images have to be exported again.
 
-   The course-note chapters do not use this file. They keep
-   writing/shared/plain.css + css/theme.css.
+   Course chapters and paper notes load writing/shared/plain.css
+   after this file, for maths, tables and widgets.
    =========================================================== */
 
 :root {
@@ -516,6 +515,17 @@ footer img {
     line-height: 1.4;
 }
 
+/* the drawing and the words around a title open it too */
+:is(.entries, .chapters) li {
+    position: relative;
+}
+
+:is(.entries, .chapters) h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
 .entries.wide {
     grid-template-columns: repeat(2, 1fr);
 }
@@ -556,6 +566,75 @@ footer img {
 
 .find .links button:not([aria-pressed="true"]) {
     text-decoration-line: none;
+}
+
+/* --- Course and reading lists -------------------------------- */
+.series .masthead {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.series .masthead h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+}
+
+.series .lede {
+    max-width: 34em;
+    font-size: 1.12rem;
+    line-height: 1.5;
+}
+
+.series section {
+    margin-top: clamp(40px, 5vw, 64px);
+}
+
+.series h2 {
+    font-size: 1.6rem;
+}
+
+.series .split {
+    row-gap: 14px;
+}
+
+.series main {
+    counter-reset: chapter;
+}
+
+/* Written chapters are numbered in the order they are listed. One with no
+   link is still to be written, so it is only pencilled in. */
+.chapters {
+    max-width: 44em;
+    list-style: none;
+}
+
+.chapters li + li {
+    margin-top: 22px;
+}
+
+.chapters p {
+    margin-top: 4px;
+    color: var(--soft);
+}
+
+.chapters .pen {
+    color: var(--soft);
+    font-size: 1.8rem;
+}
+
+ol.chapters li {
+    padding-left: 54px;
+}
+
+ol.chapters li:has(a) {
+    counter-increment: chapter;
+}
+
+ol.chapters li:has(a)::before {
+    content: counter(chapter);
+    position: absolute;
+    top: -5px;
+    left: 0;
+    color: var(--red);
+    font: 2.7rem/1 var(--hand);
 }
 
 /* --- Books --------------------------------------------------- */
@@ -736,6 +815,18 @@ h2 + p {
     position: sticky;
     top: 28px;
     align-self: start;
+    max-height: calc(100vh - 56px);
+    overflow-y: auto;
+}
+
+.toc summary {
+    padding-top: 0;
+    list-style: none;
+    text-decoration: none;
+}
+
+.toc summary::-webkit-details-marker {
+    display: none;
 }
 
 .toc ol {
@@ -766,6 +857,7 @@ h2 + p {
 }
 
 .chapter-content h2 {
+    scroll-margin-top: 20px;
     margin-top: 1.6em;
     font-size: 1.85rem;
 }
@@ -932,10 +1024,26 @@ aside.pen {
     }
 }
 
+/* title, menu, drawing, then the words */
 @media (max-width: 1080px) {
-    .masthead {
+    .masthead,
+    .series .masthead {
         grid-template-columns: minmax(0, 1fr);
-        row-gap: 14px;
+        row-gap: 0;
+    }
+
+    .masthead > div:first-child {
+        display: contents;
+    }
+
+    .masthead :is(.lede, .find) {
+        order: 1;
+        margin: 14px 0 0;
+    }
+
+    .masthead img {
+        width: 100%;
+        max-width: 640px;
     }
 }
 
@@ -985,9 +1093,21 @@ aside.pen {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* folded up by notes-core.js, so the page starts with the writing */
     .toc {
         position: static;
+        max-height: none;
         margin-bottom: 32px;
+    }
+
+    .toc summary {
+        padding: 8px 0;
+        list-style: revert;
+        text-decoration: underline 1.5px;
+    }
+
+    .toc summary::-webkit-details-marker {
+        display: revert;
     }
 }
 
@@ -1008,15 +1128,20 @@ aside.pen {
         font-size: 1.12rem;
     }
 
-    /* the room stays large enough to read and slides sideways */
+    /* The room stays large enough to read and slides sideways. Set right to
+       left, it opens on the bookcase and the canvas: the two ways in. */
     .room {
         margin: 0 calc(-1 * var(--gutter));
         overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        direction: rtl;
     }
 
     .stage {
         width: 860px;
         margin: -40px 0 0;
+        direction: ltr;
     }
 
     .slide {
@@ -1028,6 +1153,20 @@ aside.pen {
     .top,
     .masthead {
         padding-right: 0;
+    }
+
+    /* sized so a title keeps clear of the sun, down to 320 px */
+    .top h1 {
+        font-size: min(3.2rem, 13vw);
+    }
+
+    .series .masthead h1 {
+        padding-right: 40px;
+        font-size: min(2.5rem, 10.5vw);
+    }
+
+    .post h1 {
+        font-size: min(2.5rem, 11vw);
     }
 
     .page > .day-night {
@@ -1053,11 +1192,11 @@ aside.pen {
     }
 
     .paper {
-        margin-top: 44px;
+        margin-top: 28px;
     }
 
     .paper img {
-        width: 230px;
+        width: 250px;
     }
 
     .paper > :last-child {
@@ -1118,6 +1257,11 @@ aside.pen {
     }
 
     .code-copy-btn {
+        padding: 8px 12px;
         opacity: 1;
+    }
+
+    ol.chapters li {
+        padding-left: 40px;
     }
 }

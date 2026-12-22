@@ -11,28 +11,23 @@
   var KEY = 'asca-notes-unlocked';
   var HASH = 'e0f895872d65b2528feec97350a3a212b3d4ab88748e25d022a34641d338216b';
 
+  var ROOT = new URL('..', document.currentScript.src).href;
+
   if (typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === HASH) return;
 
+  /* colours and fonts come from css/studio.css, which every page here loads */
   var STYLE = [
-    'body.gate-lock > *:not(.gate){visibility:hidden !important}',
-    'body.gate-lock{overflow:hidden !important}',
-    '.gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;',
-    'justify-content:center;padding:24px;background:#0a0a0a;color:#e6e6e6;',
-    'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}',
-    '.gate-box{width:100%;max-width:380px;text-align:center}',
-    '.gate-mark{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:block;background:#1c172b;border:1px solid rgba(176,136,249,.3)}',
-    '.gate h1{font-size:1.15rem;font-weight:600;margin:0 0 8px;color:#f5f5f5}',
-    '.gate p{font-size:.85rem;line-height:1.6;color:#a0a0a0;margin:0 0 22px}',
-    '.gate form{display:flex;gap:8px}',
-    '.gate input{flex:1;padding:10px 14px;border-radius:8px;border:1px solid #272727;',
-    'background:#131313;color:#e6e6e6;font-size:.9rem;font-family:inherit}',
-    '.gate input:focus{outline:none;border-color:#b088f9}',
-    '.gate button{padding:10px 18px;border-radius:8px;border:1px solid #b088f9;',
-    'background:transparent;color:#b088f9;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit}',
-    '.gate button:hover{background:#b088f9;color:#0a0a0a}',
-    '.gate .gate-msg{min-height:20px;margin:14px 0 0;font-size:.8rem;color:#f2777a}',
-    '.gate .gate-back{display:inline-block;margin-top:18px;font-size:.8rem;color:#6f6f6f;text-decoration:none}',
-    '.gate .gate-back:hover{color:#b088f9}'
+    'body.gate-lock > *:not(.gate){visibility:hidden}',
+    'body.gate-lock{overflow:hidden}',
+    '.gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:24px;background:var(--paper)}',
+    '.gate-box{width:100%;max-width:400px;text-align:center}',
+    '.gate-mark{width:72px;margin:0 auto 18px;border-radius:50%}',
+    '.gate h1{font-size:2.2rem}',
+    '.gate p{margin:10px 0 20px;color:var(--soft)}',
+    '.gate form{display:flex;gap:10px}',
+    '.gate input{flex:1;min-width:0;padding:8px 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;color:inherit;font:inherit}',
+    '.gate button{padding:8px 18px;border:1.5px solid var(--ink);border-radius:3px 8px 4px 7px;background:var(--ink);color:var(--paper);font:inherit;font-weight:500;cursor:pointer}',
+    '.gate .gate-msg{min-height:1.5em;margin:12px 0;color:var(--red)}'
   ].join('');
 
   function sha256(text) {
@@ -50,12 +45,6 @@
     return Promise.resolve(null);
   }
 
-  function depth() {
-    /* how far this page sits below the site root, for the "back" link */
-    var parts = location.pathname.split('/').filter(Boolean);
-    return new Array(Math.max(parts.length - 1, 0) + 1).join('../') || './';
-  }
-
   function mount() {
     var style = document.createElement('style');
     style.textContent = STYLE;
@@ -65,14 +54,14 @@
     gate.className = 'gate';
     gate.innerHTML =
       '<div class="gate-box">' +
-      '<img class="gate-mark" src="' + depth() + 'images/avatar.png" alt="">' +
+      '<img class="gate-mark" src="' + ROOT + 'images/avatar.png" alt="">' +
       '<h1>These notes are locked</h1>' +
       '<p>Course notes in progress. Drop in the passphrase to read on.</p>' +
       '<form><input type="password" autocomplete="current-password" ' +
       'placeholder="passphrase" aria-label="Passphrase" autofocus>' +
       '<button type="submit">Unlock</button></form>' +
       '<p class="gate-msg" role="status"></p>' +
-      '<a class="gate-back" href="' + depth() + 'writing/">← back to writing</a>' +
+      '<a href="' + ROOT + 'writing/">Back to writing</a>' +
       '</div>';
 
     document.body.classList.add('gate-lock');

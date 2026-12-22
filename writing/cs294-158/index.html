@@ -22,86 +22,117 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Reenie+Beanie&display=swap">
 
-    <link rel="stylesheet" href="../shared/plain.css">
-
-    <!-- Light/dark theme: script un-deferred so there is no flash -->
-    <link rel="stylesheet" href="../../css/theme.css">
+    <link rel="stylesheet" href="../../css/studio.css">
+    <!-- un-deferred so the right theme is set before first paint -->
     <script src="../../js/theme.js"></script>
     <!-- Passphrase gate for this notes series -->
     <script src="../../js/gate.js"></script>
 </head>
 
-<body class="plain">
-    <div class="container">
+<body class="series">
+  <div class="page">
+    <button type="button" class="day-night" aria-label="Switch between day and night">
+      <img class="day" src="../../images/studio/light-day.webp" alt="" width="170" height="300">
+      <img class="night" src="../../images/studio/light-night.webp" alt="" width="170" height="300">
+    </button>
+    <header class="top masthead">
+      <div>
+        <h1 class="mark">Deep unsupervised learning</h1>
+        <nav class="links" aria-label="Site">
+          <a href="../../index.html">Home</a>
+          <a href="../../writing/">Writing</a>
+          <a href="../../data/my_CV.pdf">CV</a>
+        </nav>
+        <p class="lede">My notes from Berkeley's CS294-158 (Abbeel, Yan, Frans, Wu), one chapter per lecture, in the order the lectures took them. Two halves: building models of <em>p(x)</em> you can sample and evaluate, and inventing supervised problems out of unlabelled data so a network learns representations for free.</p>
+        <p class="lede">One of thirteen written so far. Entries in handwriting are lectures I have not got to yet — they go up as I work through them.</p>
+      </div>
+      <div>
+        <img class="day" src="../../images/studio/ul-wide-day.webp" alt="A pile of mixed blocks and one block pulled out of it" width="567" height="320" loading="lazy">
+        <img class="night" src="../../images/studio/ul-wide-night.webp" alt="A pile of mixed blocks and one block pulled out of it" width="567" height="320" loading="lazy">
+      </div>
+    </header>
 
-        <header class="site-header">
-            [<a href="../../index.html">Home</a> /
-            <a href="../index.html">Writing</a> /
-            <span class="here">CS294-158 notes</span>]
-        </header>
+    <main>
+      <section class="split">
+        <h2>Foundations</h2>
+        <ol class="chapters">
+          <li>
+            <h3><a href="ch-01.html">Motivation and the landscape</a></h3>
+            <p>Hinton's parameter budget as actual arithmetic, LeCun's cake with the bits attached, and compression as the definition of understanding</p>
+          </li>
+        </ol>
+      </section>
 
-        <main class="note-index">
-            <h1>Deep unsupervised learning</h1>
+      <section class="split">
+        <h2>Likelihood-based models</h2>
+        <ol class="chapters">
+          <li>
+            <p class="pen">Autoregressive models</p>
+          </li>
+          <li>
+            <p class="pen">Flow models</p>
+          </li>
+          <li>
+            <p class="pen">Latent variable models and VAEs</p>
+          </li>
+        </ol>
+      </section>
 
-            <p class="lede">
-                My notes from Berkeley's CS294-158 (Abbeel, Yan, Frans, Wu), one chapter per lecture,
-                in the order the lectures took them. Two halves: building models of <em>p(x)</em> you can
-                sample and evaluate, and inventing supervised problems out of unlabelled data so a
-                network learns representations for free.
-            </p>
+      <section class="split">
+        <h2>Implicit and score-based models</h2>
+        <ol class="chapters">
+          <li>
+            <p class="pen">Generative adversarial networks</p>
+          </li>
+          <li>
+            <p class="pen">Diffusion models</p>
+          </li>
+        </ol>
+      </section>
 
-            <p class="lede">
-                One of thirteen written so far. Entries in grey are lectures I have not got to yet —
-                they go up as I work through them.
-            </p>
+      <section class="split">
+        <h2>Learning without labels</h2>
+        <ol class="chapters">
+          <li>
+            <p class="pen">Self-supervised learning</p>
+          </li>
+          <li>
+            <p class="pen">Semi-supervised learning</p>
+          </li>
+          <li>
+            <p class="pen">Large language models</p>
+          </li>
+        </ol>
+      </section>
 
-            <h2>Foundations</h2>
-            <ul>
-                <li><a href="ch-01.html">Motivation and the landscape</a><span class="gloss">Hinton's parameter budget
-                        as actual arithmetic, LeCun's cake with the bits attached, and compression as the definition of
-                        understanding</span></li>
-            </ul>
+      <section class="split">
+        <h2>Applications</h2>
+        <ol class="chapters">
+          <li>
+            <p class="pen">Video generation</p>
+          </li>
+          <li>
+            <p class="pen">Compression</p>
+          </li>
+        </ol>
+      </section>
 
-            <h2>Likelihood-based models</h2>
-            <ul>
-                <li class="todo">Autoregressive models</li>
-                <li class="todo">Flow models</li>
-                <li class="todo">Latent variable models and VAEs</li>
-            </ul>
+      <section class="split">
+        <h2>Before you start</h2>
+        <p>Prerequisites: linear algebra, multivariable calculus, a first course in probability, and comfort with PyTorch. The information theory is built up from scratch in lecture one.</p>
+      </section>
+    </main>
 
-            <h2>Implicit and score-based models</h2>
-            <ul>
-                <li class="todo">Generative adversarial networks</li>
-                <li class="todo">Diffusion models</li>
-            </ul>
+    <footer>
+      <img src="../../images/logo.png" alt="asca" width="235" height="95" loading="lazy">
+      <p>&copy; 2026 Anshul Singh</p>
+    </footer>
+  </div>
 
-            <h2>Learning without labels</h2>
-            <ul>
-                <li class="todo">Self-supervised learning</li>
-                <li class="todo">Semi-supervised learning</li>
-                <li class="todo">Large language models</li>
-            </ul>
-
-            <h2>Applications</h2>
-            <ul>
-                <li class="todo">Video generation</li>
-                <li class="todo">Compression</li>
-            </ul>
-
-            <p class="lede" style="margin-top:44px;">
-                Prerequisites: linear algebra, multivariable calculus, a first course in probability,
-                and comfort with PyTorch. The information theory is built up from scratch in lecture one.
-            </p>
-        </main>
-
-        <footer class="site-footer">
-            &copy; 2026 Anshul Singh
-        </footer>
-    </div>
-    <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
-        src="https://gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://anshulsc.goatcounter.com/count" async
+    src="https://gc.zgo.at/count.js"></script>
 </body>
 
 </html>
